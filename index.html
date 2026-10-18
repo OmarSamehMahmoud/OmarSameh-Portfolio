@@ -1,876 +1,548 @@
-<!DOCTYPE HTML>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Omar Sameh | Senior AI & IoT Engineer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
-  <style>
-    :root {
-      --bg: #0a0e1a;
-      --surface: #111827;
-      --surface2: #1a2235;
-      --accent: #00e5ff;
-      --accent2: #7c3aed;
-      --accent3: #10b981;
-      --text: #f0f4ff;
-      --muted: #8892a4;
-      --border: rgba(0,229,255,0.15);
-      --font-mono: 'Space Mono', monospace;
-      --font-sans: 'Sora', sans-serif;
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 16px;
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-
-    /* ── NOISE OVERLAY ── */
-    body::before {
-      content: '';
-      position: fixed; inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-      pointer-events: none; z-index: 0; opacity: 0.4;
-    }
-
-    /* ── GRID BACKGROUND ── */
-    body::after {
-      content: '';
-      position: fixed; inset: 0;
-      background-image:
-        linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
-      background-size: 60px 60px;
-      pointer-events: none; z-index: 0;
-    }
-
-    /* ── SCROLLBAR ── */
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 1rem 2.5rem;
-      background: rgba(10,14,26,0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-logo {
-      font-family: var(--font-mono);
-      font-size: 1.1rem;
-      color: var(--accent);
-      letter-spacing: 0.05em;
-    }
-    .nav-logo span { color: var(--muted); }
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-family: var(--font-mono);
-      letter-spacing: 0.05em;
-      transition: color 0.2s;
-      position: relative;
-    }
-    .nav-links a::after {
-      content: '';
-      position: absolute; bottom: -4px; left: 0; right: 0;
-      height: 1px; background: var(--accent);
-      transform: scaleX(0); transition: transform 0.2s;
-    }
-    .nav-links a:hover { color: var(--accent); }
-    .nav-links a:hover::after { transform: scaleX(1); }
-
-    /* ── SECTIONS ── */
-    section { position: relative; z-index: 1; }
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
-
-    /* ── HERO ── */
-    #hero {
-      min-height: 100vh;
-      display: flex; align-items: center;
-      padding: 5rem 2rem 3rem;
-    }
-    .hero-inner {
-      max-width: 1100px; margin: 0 auto;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
-    }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      padding: 0.4rem 1rem;
-      border: 1px solid var(--border);
-      border-radius: 100px;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--accent);
-      margin-bottom: 1.5rem;
-    }
-    .hero-badge::before {
-      content: '';
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--accent3);
-      box-shadow: 0 0 8px var(--accent3);
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
-    }
-    .hero-name {
-      font-size: clamp(2.5rem, 6vw, 4.5rem);
-      font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.5rem;
-    }
-    .hero-name .accent { color: var(--accent); }
-    .hero-title {
-      font-family: var(--font-mono);
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 1.5rem;
-      letter-spacing: 0.03em;
-    }
-    .hero-desc {
-      color: #a0aec0;
-      font-size: 1rem;
-      line-height: 1.8;
-      margin-bottom: 2.5rem;
-      max-width: 520px;
-    }
-    .hero-desc strong { color: var(--accent); font-weight: 600; }
-    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      padding: 0.75rem 1.75rem;
-      border-radius: 6px;
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      text-decoration: none;
-      transition: all 0.2s;
-      cursor: pointer; border: none;
-    }
-    .btn-primary {
-      background: var(--accent);
-      color: var(--bg);
-      font-weight: 700;
-    }
-    .btn-primary:hover { background: #33eaff; transform: translateY(-2px); }
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
-
-    /* Hero visual */
-    .hero-visual {
-      display: flex; justify-content: center; align-items: center;
-    }
-    .terminal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      width: 100%; max-width: 460px;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      overflow: hidden;
-      box-shadow: 0 0 60px rgba(0,229,255,0.06);
-    }
-    .terminal-bar {
-      background: var(--surface2);
-      padding: 0.75rem 1rem;
-      display: flex; align-items: center; gap: 0.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .dot { width: 12px; height: 12px; border-radius: 50%; }
-    .dot-r { background: #ff5f56; }
-    .dot-y { background: #ffbd2e; }
-    .dot-g { background: #27c93f; }
-    .terminal-title { color: var(--muted); font-size: 0.75rem; margin-left: auto; margin-right: auto; }
-    .terminal-body { padding: 1.25rem; line-height: 2; }
-    .t-comment { color: #4a5568; }
-    .t-key { color: var(--accent2); }
-    .t-str { color: var(--accent3); }
-    .t-num { color: #fbbf24; }
-    .t-bool { color: #f472b6; }
-    .t-cursor {
-      display: inline-block; width: 8px; height: 1em;
-      background: var(--accent); vertical-align: middle;
-      animation: blink 1s step-end infinite;
-    }
-    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-
-    /* ── SECTION HEADINGS ── */
-    .section-label {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--accent);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      margin-bottom: 0.5rem;
-    }
-    .section-title {
-      font-size: clamp(1.75rem, 3vw, 2.25rem);
-      font-weight: 700;
-      margin-bottom: 3rem;
-      line-height: 1.2;
-    }
-    .section-title span { color: var(--accent); }
-    .section-pad { padding: 5rem 0; }
-
-    /* ── STATS BAND ── */
-    #stats {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 3rem 0;
-    }
-    .stats-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
-      text-align: center;
-    }
-    .stat-num {
-      font-family: var(--font-mono);
-      font-size: 2.5rem;
-      font-weight: 700;
-      color: var(--accent);
-      line-height: 1;
-    }
-    .stat-label { color: var(--muted); font-size: 0.85rem; margin-top: 0.4rem; }
-
-    /* ── EXPERIENCE ── */
-    .timeline { position: relative; }
-    .timeline::before {
-      content: '';
-      position: absolute; left: 0; top: 0; bottom: 0;
-      width: 1px; background: var(--border);
-    }
-    .tl-item {
-      padding: 0 0 2.5rem 2.5rem;
-      position: relative;
-    }
-    .tl-item::before {
-      content: '';
-      position: absolute; left: -5px; top: 6px;
-      width: 11px; height: 11px; border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
-    }
-    .tl-item.dim::before { background: var(--muted); box-shadow: none; }
-    .tl-meta {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--accent);
-      margin-bottom: 0.3rem;
-    }
-    .tl-role {
-      font-size: 1.1rem; font-weight: 600;
-      margin-bottom: 0.2rem;
-    }
-    .tl-company { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.75rem; }
-    .tl-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
-    .tag {
-      padding: 0.2rem 0.65rem;
-      border-radius: 4px;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-    .tag-accent { border-color: rgba(0,229,255,0.4); color: var(--accent); }
-    .tl-bullets { list-style: none; }
-    .tl-bullets li {
-      color: #a0aec0;
-      font-size: 0.9rem;
-      padding: 0.25rem 0 0.25rem 1.25rem;
-      position: relative;
-    }
-    .tl-bullets li::before {
-      content: '▸';
-      position: absolute; left: 0;
-      color: var(--accent); font-size: 0.7rem; top: 0.35rem;
-    }
-
-    /* ── PROJECTS ── */
-    .projects-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
-    }
-    .project-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.5rem;
-      transition: all 0.3s;
-      position: relative;
-      overflow: hidden;
-      display: flex; flex-direction: column;
-    }
-    .project-card::before {
-      content: '';
-      position: absolute; top: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.3s;
-    }
-    .project-card:hover { border-color: rgba(0,229,255,0.3); transform: translateY(-4px); }
-    .project-card:hover::before { transform: scaleX(1); }
-    .project-icon {
-      font-size: 1.5rem; margin-bottom: 0.75rem;
-      color: var(--accent);
-    }
-    .project-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.5rem; }
-    .project-desc { color: var(--muted); font-size: 0.82rem; line-height: 1.6; flex: 1; margin-bottom: 1rem; }
-    .project-link {
-      display: inline-flex; align-items: center; gap: 0.35rem;
-      font-family: var(--font-mono); font-size: 0.75rem;
-      color: var(--accent); text-decoration: none;
-      transition: gap 0.2s;
-    }
-    .project-link:hover { gap: 0.6rem; }
-
-    /* ── SKILLS ── */
-    .skills-section { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
-    .skill-group {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1.5rem;
-    }
-    .skill-group-title {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--accent);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .skill-bar-item { margin-bottom: 0.8rem; }
-    .skill-bar-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.3rem; }
-    .skill-bar-name { font-size: 0.85rem; }
-    .skill-bar-pct { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); }
-    .skill-bar-track {
-      height: 4px; background: var(--surface2); border-radius: 2px; overflow: hidden;
-    }
-    .skill-bar-fill {
-      height: 100%; border-radius: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
-      width: 0; transition: width 1.2s ease;
-    }
-
-    /* Icons strip */
-    .icons-strip {
-      display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem;
-    }
-    .icon-pill {
-      display: flex; align-items: center; gap: 0.5rem;
-      padding: 0.35rem 0.9rem;
-      border: 1px solid var(--border);
-      border-radius: 100px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      transition: all 0.2s;
-    }
-    .icon-pill:hover { border-color: var(--accent); color: var(--accent); }
-    .icon-pill img { width: 18px; height: 18px; object-fit: contain; }
-
-    /* ── CONTACT ── */
-    #contact { background: var(--surface); border-top: 1px solid var(--border); }
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
-    .contact-links { display: flex; flex-direction: column; gap: 1rem; }
-    .contact-link {
-      display: flex; align-items: center; gap: 1rem;
-      padding: 1rem 1.25rem;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: var(--text); text-decoration: none;
-      transition: all 0.2s;
-    }
-    .contact-link:hover { border-color: rgba(0,229,255,0.4); transform: translateX(4px); }
-    .contact-icon {
-      width: 40px; height: 40px; border-radius: 8px;
-      background: rgba(0,229,255,0.08);
-      display: flex; align-items: center; justify-content: center;
-      color: var(--accent); font-size: 1rem;
-    }
-    .contact-info-label { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.1rem; }
-    .contact-info-val { font-size: 0.9rem; font-weight: 500; }
-
-    /* footer */
-    footer {
-      padding: 1.5rem 2rem;
-      text-align: center;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-      position: relative; z-index: 1;
-    }
-    footer span { color: var(--accent); }
-
-    /* ── FADE-IN ANIMATION ── */
-    .fade-up {
-      opacity: 0; transform: translateY(30px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .fade-up.visible { opacity: 1; transform: translateY(0); }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 900px) {
-      nav { padding: 1rem 1.5rem; }
-      .nav-links { display: none; }
-      .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
-      .hero-visual { display: none; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .projects-grid { grid-template-columns: repeat(2, 1fr); }
-      .skills-section { grid-template-columns: 1fr; }
-      .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
-    }
-    @media (max-width: 600px) {
-      .projects-grid { grid-template-columns: 1fr; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-  </style>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Omar Sameh — Senior AI &amp; IoT Engineer</title>
+<meta name="description" content="Portfolio of Omar Sameh: Senior AI & IoT Engineer — Generative AI, Edge AI, Embedded Linux and IoT platforms. Built with Tailwind CSS and Lenis Smooth Scroll."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&family=Orbitron:wght@500;700;800&family=Tajawal:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={darkMode:'class',theme:{extend:{screens:{xs:'475px'},fontFamily:{sans:['Plus Jakarta Sans','Cairo','sans-serif'],mono:['JetBrains Mono','ui-monospace','monospace']}}}};
+</script>
+<style>
+:root{
+  --font-orbitron:'Orbitron','Tajawal',sans-serif;
+  --font-tajawal:'Tajawal',sans-serif;
+  --accent-color:#3b82f6;
+  --accent-bg-glow:rgba(59,130,246,.16);
+  --accent-border:rgba(59,130,246,.5);
+  --accent-glow:rgba(59,130,246,.35);
+}
+html.lenis,html.lenis body{height:auto}
+body{font-family:'Plus Jakarta Sans','Cairo',sans-serif}
+[dir=rtl] body{font-family:'Cairo','Plus Jakarta Sans',sans-serif}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#05070f}::-webkit-scrollbar-thumb{background:#334155;border-radius:3px}
+.bg-grid-pattern{background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px}
+.glass-panel{background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.02));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.09)}
+.glass-panel-subtle{background:rgba(255,255,255,.04);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+@keyframes roleIn{from{opacity:0;filter:blur(6px);transform:translateY(16px)}to{opacity:1;filter:blur(0);transform:none}}
+.role-in{animation:roleIn .6s ease both}
+.node .tip{opacity:0;transform:translate(-50%,6px);transition:.25s;pointer-events:none}
+.node:hover .tip{opacity:1;transform:translate(-50%,0)}
+.node:hover .core{transform:scale(1.18)}
+.ring-fg{transition:stroke-dashoffset 1.3s cubic-bezier(.2,.8,.2,1)}
+.mesh-scroll::-webkit-scrollbar{width:3px}
+.fade{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.fade.in{opacity:1;transform:none}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,30px);opacity:0;pointer-events:none;transition:.3s;z-index:300}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
 </head>
-<body>
+<body class="antialiased bg-[#05070f] text-slate-100 font-sans">
+<div class="relative min-h-screen bg-[#05070f] text-slate-100 selection:bg-blue-500/30 selection:text-white">
 
-<!-- NAV -->
-<nav>
-  <div class="nav-logo"><span>//</span> omar.sameh</div>
-  <ul class="nav-links">
-    <li><a href="#about">about</a></li>
-    <li><a href="#experience">experience</a></li>
-    <li><a href="#projects">projects</a></li>
-    <li><a href="#skills">skills</a></li>
-    <li><a href="#contact">contact</a></li>
-  </ul>
-  <a href="#contact" class="btn btn-primary" style="padding:0.5rem 1.2rem;font-size:0.78rem;">Hire Me</a>
-</nav>
+<!-- BACKGROUND -->
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+  <div class="absolute inset-0 bg-grid-pattern opacity-50"></div>
+  <div class="absolute -top-[15%] left-1/2 -translate-x-1/2 w-[700px] h-[550px] md:w-[1050px] md:h-[700px] rounded-full blur-[150px] opacity-25 md:opacity-30 transition-colors duration-700" style="background-color:var(--accent-color)"></div>
+  <div class="absolute top-[35%] -right-[10%] w-[550px] h-[550px] rounded-full blur-[170px] opacity-15 md:opacity-20 transition-colors duration-700" style="background-color:var(--accent-color)"></div>
+  <div class="absolute top-[75%] -left-[10%] w-[650px] h-[650px] rounded-full blur-[190px] opacity-15 md:opacity-20 transition-colors duration-700" style="background-color:var(--accent-color)"></div>
+  <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(5,7,15,0.7)_80%,rgba(5,7,15,0.95)_100%)]"></div>
+</div>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-inner">
-    <div>
-      <div class="hero-badge">Available for opportunities</div>
-      <h1 class="hero-name">Omar<br><span class="accent">Sameh</span></h1>
-      <p class="hero-title">$ Senior AI & IoT Engineer @ ELARABY Group</p>
-      <p class="hero-desc">
-        Building the future at the intersection of <strong>AI</strong>, <strong>IoT</strong> &amp; <strong>Embedded Intelligence</strong>.
-        4+ years crafting production systems that are intelligent, connected, and blazing fast.
-      </p>
-      <div class="hero-ctas">
-        <a href="#projects" class="btn btn-primary"><i class="fas fa-code"></i> View Projects</a>
-        <a href="#contact" class="btn btn-outline"><i class="fas fa-paper-plane"></i> Contact Me</a>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <div class="terminal">
-        <div class="terminal-bar">
-          <div class="dot dot-r"></div>
-          <div class="dot dot-y"></div>
-          <div class="dot dot-g"></div>
-          <span class="terminal-title">developer.json</span>
+<!-- HEADER -->
+<header class="fixed top-2 sm:top-4 inset-x-0 z-50 px-2 sm:px-6 flex justify-center pointer-events-none">
+  <div class="relative max-w-6xl w-full flex flex-col items-center">
+    <nav dir="ltr" id="nav" class="pointer-events-auto flex items-center justify-between gap-2 sm:gap-4 lg:gap-6 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full transition-all duration-500 w-full bg-slate-950/80 backdrop-blur-xl border border-white/10 shadow-lg shadow-black/40">
+      <a href="#hero" class="flex items-center gap-2 sm:gap-2.5 group shrink-0 min-w-0">
+        <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl flex items-center justify-center transition-all duration-700 shadow-md shrink-0" style="background-color:var(--accent-bg-glow);border:1px solid var(--accent-border);box-shadow:0 0 16px -2px var(--accent-glow)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-colors duration-700" style="color:var(--accent-color)"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg>
         </div>
-        <div class="terminal-body">
-          <div><span class="t-comment">// Omar Sameh — profile</span></div>
-          <div><span style="color:#e2e8f0">{</span></div>
-          <div>&nbsp;&nbsp;<span class="t-key">"name"</span>: <span class="t-str">"Omar Sameh"</span>,</div>
-          <div>&nbsp;&nbsp;<span class="t-key">"role"</span>: <span class="t-str">"Sr. AI & IoT Engineer"</span>,</div>
-          <div>&nbsp;&nbsp;<span class="t-key">"experience"</span>: <span class="t-num">4</span>,</div>
-          <div>&nbsp;&nbsp;<span class="t-key">"focus"</span>: [</div>
-          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-str">"Generative AI"</span>, <span class="t-str">"LLMs"</span>,</div>
-          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-str">"IoT Platforms"</span>, <span class="t-str">"Edge AI"</span></div>
-          <div>&nbsp;&nbsp;],</div>
-          <div>&nbsp;&nbsp;<span class="t-key">"available"</span>: <span class="t-bool">true</span>,</div>
-          <div>&nbsp;&nbsp;<span class="t-key">"location"</span>: <span class="t-str">"Cairo, EG"</span></div>
-          <div><span style="color:#e2e8f0">}</span> <span class="t-cursor"></span></div>
+        <div class="flex flex-col text-start min-w-0">
+          <span class="font-extrabold text-xs sm:text-sm tracking-tight text-white group-hover:text-slate-200 transition-colors truncate">Omar Sameh</span>
+          <span class="text-[8px] sm:text-[9.5px] font-mono tracking-wider transition-colors duration-700 -mt-0.5 truncate max-w-[85px] xs:max-w-[130px] sm:max-w-none" style="color:var(--accent-color)">AI &amp; IOT ENGINEER</span>
+        </div>
+      </a>
+
+      <div class="hidden md:flex items-center justify-center gap-0.5 lg:gap-1 p-1 rounded-full bg-white/[0.03] border border-white/5 shrink-0" id="navlinks">
+        <a href="#hero" data-s="hero" class="navl relative px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] transition-all duration-200 font-sans tracking-wide"><span data-ar="الرئيسية">Hero</span></a>
+        <a href="#about" data-s="about" class="navl relative px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] transition-all duration-200 font-sans tracking-wide"><span data-ar="نبذة">About</span></a>
+        <a href="#skills" data-s="skills" class="navl relative px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] transition-all duration-200 font-sans tracking-wide"><span data-ar="المهارات">Skills</span></a>
+        <a href="#experience" data-s="experience" class="navl relative px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] transition-all duration-200 font-sans tracking-wide"><span data-ar="الخبرات">Experience</span></a>
+        <a href="#projects" data-s="projects" class="navl relative px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] transition-all duration-200 font-sans tracking-wide"><span data-ar="المشاريع">Projects</span></a>
+      </div>
+
+      <div class="flex items-center justify-end gap-1.5 sm:gap-2 shrink-0">
+        <a href="https://github.com/OmarSamehMahmoud" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" class="p-1.5 sm:p-2 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors hidden xl:flex"><i class="fa-brands fa-github text-base"></i></a>
+        <a href="https://www.linkedin.com/in/omarsamehmahmoudsyam/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" class="p-1.5 sm:p-2 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors hidden xl:flex"><i class="fa-brands fa-linkedin-in text-base"></i></a>
+        <button id="lang" aria-label="Switch Language" class="relative px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[10.5px] sm:text-xs font-bold transition-all duration-300 flex items-center gap-1.5 glass-panel-subtle hover:bg-white/10 text-slate-200 hover:text-white border border-white/10 hover:border-white/20 cursor-pointer shadow-sm active:scale-95 shrink-0">
+          <i class="fa-solid fa-globe text-[11px] text-slate-300"></i><span id="langtxt" class="tracking-wide font-extrabold text-[12px]" style="font-family:var(--font-tajawal)">العربية</span>
+        </button>
+        <a href="#contact" class="hidden sm:flex relative px-3.5 py-1.5 rounded-full text-xs sm:text-[12.5px] font-bold text-white transition-all duration-300 ease-out items-center gap-1.5 group cursor-pointer overflow-hidden shrink-0 glass-panel-subtle text-slate-200 hover:text-white border border-white/10"><span data-ar="تواصل معي">Get In Touch</span><i class="fa-solid fa-paper-plane text-[10px] transition-transform group-hover:translate-x-0.5"></i></a>
+        <button id="burger" aria-label="Open menu" class="md:hidden p-1.5 rounded-xl glass-panel-subtle text-slate-300 hover:text-white hover:bg-white/10 transition-colors shrink-0 w-8 h-8 flex items-center justify-center"><i class="fa-solid fa-bars text-white"></i></button>
+      </div>
+    </nav>
+    <div id="mmenu" class="hidden md:hidden pointer-events-auto mt-2 w-full rounded-2xl bg-slate-950/95 backdrop-blur-xl border border-white/10 p-2 flex-col">
+      <a href="#hero" class="px-4 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-white/5">Hero</a>
+      <a href="#about" class="px-4 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-white/5">About</a>
+      <a href="#skills" class="px-4 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-white/5">Skills</a>
+      <a href="#experience" class="px-4 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-white/5">Experience</a>
+      <a href="#projects" class="px-4 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-white/5">Projects</a>
+      <a href="#contact" class="px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-white/5" style="color:var(--accent-color)">Get In Touch</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ STORY: HERO + ABOUT + SKILLS ============ -->
+<div id="hero-about-story" class="relative w-full h-[400vh] sm:h-[420vh] md:h-[450vh] lg:h-[480vh]">
+  <div id="hero" style="top:0" class="absolute w-full h-1 pointer-events-none"></div>
+  <div id="about" style="top:calc((100% - 100vh) * 0.30)" class="absolute w-full h-1 pointer-events-none"></div>
+  <div id="skills" style="top:calc((100% - 100vh) * 0.76)" class="absolute w-full h-1 pointer-events-none"></div>
+
+  <div dir="ltr" class="sticky top-0 h-screen h-[100dvh] w-full flex items-center justify-center overflow-hidden">
+
+    <!-- canvas bg (appears in skills) -->
+    <div id="cvwrap" class="absolute inset-0 pointer-events-none overflow-hidden z-0" style="opacity:0">
+      <canvas id="cv" class="absolute inset-0 w-full h-full object-cover"></canvas>
+      <div class="absolute inset-0 bg-slate-950/20 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(2,6,17,0.45)_75%,rgba(2,6,17,0.92)_100%)] pointer-events-none"></div>
+    </div>
+
+    <div class="relative max-w-7xl w-full h-full mx-auto px-3 sm:px-5 lg:px-12 flex items-center justify-center">
+
+      <!-- HERO TEXT -->
+      <div id="heroText" dir="ltr" class="absolute inset-x-4 sm:inset-x-6 lg:inset-x-auto lg:left-12 text-left lg:w-[48%] z-40 flex flex-col gap-3 sm:gap-4 lg:gap-6 text-start top-20 xs:top-24 sm:top-28 md:top-32 lg:top-auto" style="opacity:0;transform:translateY(20px);transition:opacity .9s ease .1s">
+        <div class="flex flex-col gap-1 sm:gap-1.5">
+          <h1 class="text-xl xs:text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-slate-300 tracking-tight leading-tight drop-shadow-sm capitalize"><span data-ar="أهلاً، أنا">Hello, I am</span> Omar Sameh</h1>
+          <div class="pt-0.5 hidden">
+            <div dir="ltr" class="flex flex-col gap-2">
+              <div class="flex items-center min-h-[2.4rem] sm:min-h-[2.8rem] md:min-h-[3.2rem] tracking-tight">
+                <div class="flex items-center"><span id="bigRole" class="role-in text-lg sm:text-xl md:text-2xl lg:text-3xl font-extrabold tracking-wider leading-tight inline-block" style="font-family:var(--font-orbitron);color:var(--accent-color);text-shadow:0 0 25px var(--accent-glow),0 0 10px var(--accent-glow)">Senior AI &amp; IoT Engineer</span></div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 pt-1" id="pills"></div>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col gap-3 sm:gap-4">
+          <p class="text-xs sm:text-sm md:text-base lg:text-lg text-slate-300 font-normal leading-relaxed tracking-wide max-w-xl" data-ar="أبني أنظمة ذكية ومتصلة وعالية الأداء — من الأجهزة المدمجة إلى السحابة.">Building intelligent, connected, high-performance systems — from embedded devices to the cloud.</p>
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3.5 pt-0.5">
+            <a href="#about" class="group relative inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl font-semibold text-xs sm:text-sm text-white overflow-hidden transition-all duration-300 hover:scale-[1.03] active:scale-[0.98] cursor-pointer shadow-lg" style="background:linear-gradient(135deg,var(--accent-bg-glow) 0%,rgba(255,255,255,.04) 100%);border:1px solid var(--accent-border);box-shadow:0 0 25px -4px var(--accent-glow),inset 0 1px 0 rgba(255,255,255,.15)">
+              <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 ease-in-out pointer-events-none"></span>
+              <span data-ar="استكشف المعمارية">Explore Architecture</span><i class="fa-solid fa-chevron-right text-[10px] transition-transform duration-300 group-hover:translate-x-1"></i>
+            </a>
+            <a href="Omar_Sameh_CV.pdf" download="Omar_Sameh_CV.pdf" class="group inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl font-semibold text-xs sm:text-sm text-slate-300 hover:text-white glass-panel-subtle hover:bg-white/[0.08] border border-white/10 hover:border-white/20 transition-all duration-300 hover:scale-[1.03] active:scale-[0.98] cursor-pointer"><i class="fa-regular fa-file-lines text-slate-400 group-hover:text-white transition-colors"></i><span data-ar="سيرتي الذاتية">MY CV</span></a>
+          </div>
+          <div class="flex items-center gap-1.5 text-[9px] sm:text-[10px] font-mono text-slate-400 pt-0.5"><i class="fa-solid fa-arrow-down text-[10px] animate-bounce" style="color:var(--accent-color)"></i><span data-ar="مرر للأسفل لاستعراض الملف">Scroll to Glide Profile</span></div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
 
-<!-- STATS -->
-<section id="stats">
-  <div class="container">
-    <div class="stats-grid">
-      <div class="fade-up">
-        <div class="stat-num" data-target="4">0</div>
-        <div class="stat-label">Years Experience</div>
+      <!-- ABOUT -->
+      <div id="aboutText" class="absolute z-30 flex flex-col text-start inset-x-3.5 sm:inset-x-6 lg:inset-x-auto lg:right-12 lg:w-[48%] top-20 sm:top-24 lg:top-auto gap-2 sm:gap-3.5 max-h-[70vh] lg:max-h-[85vh] overflow-y-auto pr-1 pb-8 mesh-scroll" style="opacity:0;pointer-events:none;transform:translateY(40px)">
+        <h2 class="text-base xs:text-lg sm:text-2xl md:text-3xl lg:text-4xl font-black text-white tracking-tight leading-snug" data-ar="أصنع واجهات ذكية وأنظمة متصلة من الشريحة إلى السحابة.">Crafting Intelligent Connected Systems, from Chip to Cloud.</h2>
+        <p class="text-xs sm:text-sm lg:text-base text-slate-300 leading-relaxed font-normal" data-ar="مهندس ذكاء اصطناعي وIoT أول بخبرة +4 سنوات: الذكاء التوليدي (LLMs ومتعدد الوسائط ووكلاء)، منصات IoT (MQTT وAzure IoT)، Edge AI وEmbedded Linux. رفعت أداء الأنظمة بنسبة 30% عبر تحسين خطوط الذكاء الاصطناعي وقيادة فرق R&D.">Senior AI &amp; IoT Engineer with 4+ years across Generative AI (LLMs, multimodal, agents), IoT platforms (MQTT, Azure IoT), Edge AI and Embedded Linux. Improved system performance by 30% through optimized AI pipelines and cross-functional R&amp;D leadership.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 sm:gap-2.5">
+          <div class="glass-panel rounded-xl p-2 xs:p-2.5 sm:p-3 flex items-start sm:flex-col gap-2 transition-all hover:border-white/20" style="border-color:var(--accent-border)">
+            <div class="w-6 h-6 xs:w-7 xs:h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center shrink-0 text-xs" style="background-color:var(--accent-bg-glow);color:var(--accent-color)"><i class="fa-solid fa-layer-group"></i></div>
+            <div class="flex flex-col text-start"><h4 class="font-bold text-white text-[11px] xs:text-xs leading-tight" data-ar="ذكاء توليدي ووكلاء">Generative AI &amp; Agents</h4><p class="text-[9.5px] xs:text-[10px] sm:text-[11px] text-slate-400 leading-normal mt-0.5" data-ar="LLMs ووكلاء بأدوات وذاكرة ونماذج متعددة الوسائط.">LLM workflows, tool-using agents, multimodal models.</p></div>
+          </div>
+          <div class="glass-panel rounded-xl p-2 xs:p-2.5 sm:p-3 flex items-start sm:flex-col gap-2 transition-all hover:border-white/20" style="border-color:var(--accent-border)">
+            <div class="w-6 h-6 xs:w-7 xs:h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center shrink-0 text-xs" style="background-color:var(--accent-bg-glow);color:var(--accent-color)"><i class="fa-solid fa-microchip"></i></div>
+            <div class="flex flex-col text-start"><h4 class="font-bold text-white text-[11px] xs:text-xs leading-tight" data-ar="IoT وEdge AI">IoT &amp; Edge AI Platforms</h4><p class="text-[9.5px] xs:text-[10px] sm:text-[11px] text-slate-400 leading-normal mt-0.5" data-ar="فيرموير، MQTT/Azure IoT، واستدلال على أجهزة محدودة.">Firmware, MQTT / Azure IoT, quantized edge inference.</p></div>
+          </div>
+          <div class="glass-panel rounded-xl p-2 xs:p-2.5 sm:p-3 flex items-start sm:flex-col gap-2 transition-all hover:border-white/20" style="border-color:var(--accent-border)">
+            <div class="w-6 h-6 xs:w-7 xs:h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center shrink-0 text-xs" style="background-color:var(--accent-bg-glow);color:var(--accent-color)"><i class="fa-brands fa-linux"></i></div>
+            <div class="flex flex-col text-start"><h4 class="font-bold text-white text-[11px] xs:text-xs leading-tight" data-ar="Embedded Linux">Embedded Linux &amp; Drivers</h4><p class="text-[9.5px] xs:text-[10px] sm:text-[11px] text-slate-400 leading-normal mt-0.5" data-ar="صور Yocto مخصصة وتعريفات وإقلاع سريع.">Custom Yocto images, drivers, optimized boot.</p></div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-0.5"><span class="text-[9.5px] sm:text-xs font-mono font-semibold" style="color:var(--accent-color)" data-ar="مرر: الانتقال إلى شبكة المهارات ↓">Scroll down: Transition to Bio-Neural Skills Mesh ↓</span></div>
       </div>
-      <div class="fade-up">
-        <div class="stat-num" data-target="15">0</div>
-        <div class="stat-label">AI/IoT Projects Shipped</div>
-      </div>
-      <div class="fade-up">
-        <div class="stat-num" data-target="30">0</div>
-        <div class="stat-label">% Performance Boost</div>
-      </div>
-      <div class="fade-up">
-        <div class="stat-num" data-target="3">0</div>
-        <div class="stat-label">Domains Led</div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- ABOUT -->
-<section id="about" class="section-pad">
-  <div class="container">
-    <div class="fade-up">
-      <p class="section-label">// 01 — about</p>
-      <h2 class="section-title">Who I <span>Am</span></h2>
-    </div>
-    <div class="fade-up" style="max-width:760px;color:#a0aec0;line-height:1.9;font-size:1rem;">
-      <p style="margin-bottom:1.2rem;">
-        Results-driven <strong style="color:var(--text)">Senior AI & IoT Engineer</strong> with 4+ years of full-lifecycle experience building intelligent, connected systems — from edge devices to cloud platforms.
-      </p>
-      <p style="margin-bottom:1.2rem;">
-        Deep expertise across <strong style="color:var(--accent)">Generative AI</strong> (LLMs, multimodal models, AI agents), <strong style="color:var(--accent)">IoT ecosystems</strong> (MQTT, Azure IoT, firmware-to-cloud), <strong style="color:var(--accent)">Edge AI deployment</strong>, and <strong style="color:var(--accent)">Embedded Linux</strong> platforms.
-      </p>
-      <p>
-        Strategic thinker with a track record of enhancing system performance by <strong style="color:var(--accent3)">30%</strong> through optimized AI pipelines, intelligent IoT architectures, and cross-functional R&amp;D leadership.
-      </p>
+      <!-- PROFILE CARD -->
+      <div class="absolute inset-0 pointer-events-none flex items-center justify-center z-20">
+        <div id="card" class="pointer-events-auto flex justify-center shrink-0 w-fit h-fit" style="opacity:0;will-change:transform,opacity;transition:opacity .9s ease .2s">
+          <div class="relative w-[215px] xs:w-[235px] sm:w-[265px] md:w-[320px] h-[280px] xs:h-[300px] sm:h-[340px] md:h-[420px] rounded-3xl p-[2px] overflow-hidden group flex flex-col shrink-0 select-none" style="box-shadow:0 25px 60px -15px rgba(0,0,0,.8),0 0 35px -5px var(--accent-glow)">
+            <div class="absolute -inset-[150%] pointer-events-none z-0 opacity-80" style="background:conic-gradient(from 0deg at 50% 50%,transparent 0deg,transparent 270deg,var(--accent-color) 325deg,#ffffff 360deg);animation:spin 4s linear infinite"></div>
+            <div class="relative w-full h-full rounded-[22px] p-2 sm:p-3 md:p-4 overflow-hidden flex flex-col z-10 bg-slate-950/95 border border-white/10">
+              <div class="absolute top-2.5 left-2.5 w-4 h-4 border-t-2 border-l-2 pointer-events-none z-20" style="border-color:var(--accent-color)"></div>
+              <div class="absolute top-2.5 right-2.5 w-4 h-4 border-t-2 border-r-2 pointer-events-none z-20" style="border-color:var(--accent-color)"></div>
+              <div class="absolute bottom-2.5 left-2.5 w-4 h-4 border-b-2 border-l-2 pointer-events-none z-20" style="border-color:var(--accent-color)"></div>
+              <div class="absolute bottom-2.5 right-2.5 w-4 h-4 border-b-2 border-r-2 pointer-events-none z-20" style="border-color:var(--accent-color)"></div>
+              <div class="absolute -top-20 -right-20 w-56 h-56 rounded-full blur-[70px] opacity-35 pointer-events-none" style="background-color:var(--accent-color)"></div>
+              <div class="absolute -bottom-20 -left-20 w-56 h-56 rounded-full blur-[70px] opacity-25 pointer-events-none" style="background-color:var(--accent-color)"></div>
+              <div class="relative w-full h-full rounded-2xl overflow-hidden bg-gradient-to-b from-slate-900/90 via-slate-950/80 to-slate-950 border border-white/10 flex items-end justify-center">
+                <div class="absolute top-2.5 left-2.5 xs:top-3 xs:left-3 z-20 flex items-center gap-1.5 px-2.5 py-0.5 xs:py-1 rounded-full glass-panel-subtle text-[9px] xs:text-[10px] font-semibold text-slate-200 shadow-sm">
+                  <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style="background-color:var(--accent-color)"></span><span class="relative inline-flex rounded-full h-2 w-2" style="background-color:var(--accent-color)"></span></span>
+                  <span class="tracking-wide text-[9px] xs:text-[9.5px] font-mono">ONLINE</span>
+                </div>
+                <div class="absolute top-2.5 right-2.5 xs:top-3 xs:right-3 z-20 p-1 xs:p-1.5 rounded-xl glass-panel-subtle text-slate-300 border shadow-sm" style="border-color:var(--accent-border)"><i class="fa-solid fa-terminal text-[12px]" style="color:var(--accent-color)"></i></div>
+                <div id="ini" class="absolute inset-0 flex items-center justify-center z-0"><span class="text-7xl md:text-8xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-white to-slate-500">OS</span></div>
+                <img src="img/me.png" alt="Omar Sameh Cutout" onload="document.getElementById('ini').style.display='none'" onerror="this.style.display='none'" class="w-auto h-[90%] sm:h-[95%] max-w-full object-contain object-bottom z-10 transition-transform duration-700 ease-out group-hover:scale-[1.04]"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/50 via-25% to-transparent to-55% pointer-events-none z-10"></div>
+                <div class="absolute bottom-0 inset-x-0 p-2.5 xs:p-3 sm:p-3.5 z-20 flex flex-col gap-1 xs:gap-1.5">
+                  <div class="flex items-center justify-between gap-1">
+                    <div class="flex flex-col min-w-0 pr-1">
+                      <span id="cardRole" class="text-[8.5px] xs:text-[9.5px] uppercase tracking-wider font-bold truncate" style="color:var(--accent-color)">Senior AI &amp; IoT Engineer</span>
+                      <h3 class="text-[11.5px] xs:text-xs sm:text-sm md:text-base font-extrabold text-white tracking-tight flex items-center gap-1 truncate">Omar Sameh <i class="fa-solid fa-wand-magic-sparkles text-[11px]" style="color:var(--accent-color)"></i></h3>
+                    </div>
+                    <div class="px-1.5 xs:px-2 py-0.5 rounded-md text-[8px] xs:text-[8.5px] font-mono font-bold tracking-wider border shrink-0" style="background-color:var(--accent-bg-glow);border-color:var(--accent-border);color:var(--accent-color)">VERIFIED</div>
+                  </div>
+                  <div class="text-[9.5px] xs:text-[10px] sm:text-[11px] font-mono px-2 xs:px-2.5 py-0.5 xs:py-1 rounded-lg xs:rounded-xl border text-slate-200 font-semibold truncate shadow-inner" style="border-color:var(--accent-border);box-shadow:0 0 12px -2px var(--accent-glow);background-color:rgba(15,23,42,.85)">⚡ LLMs • IoT • Embedded Linux • Edge AI</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SKILLS MESH -->
+      <div id="skillsLayer" class="absolute inset-0 z-30 flex flex-col justify-between px-2.5 sm:px-6 lg:px-10 pt-16 sm:pt-20 lg:pt-22 pb-2 sm:pb-3.5 gap-1 sm:gap-2" style="opacity:0;pointer-events:none;transform:translateY(24px)">
+        <div class="relative z-30 max-w-7xl w-full mx-auto flex flex-col sm:flex-row items-center sm:items-end justify-between text-center sm:text-start gap-1 sm:gap-2 pb-1.5 sm:pb-2 border-b border-white/5 shrink-0">
+          <h2 class="text-lg xs:text-xl sm:text-2xl md:text-3xl font-black text-white tracking-tight" data-ar="شبكة المهارات العصبية">Bio-Neural Skills Mesh</h2>
+          <div class="flex flex-wrap items-center justify-center sm:justify-end gap-2.5 sm:gap-4 text-[10px] sm:text-[11px] font-mono notranslate">
+            <span class="flex items-center gap-1.5 text-sky-400 font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]"></span>IoT &amp; Embedded</span>
+            <span class="flex items-center gap-1.5 text-purple-400 font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-purple-400 shadow-[0_0_8px_#c084fc]"></span>AI &amp; Neural Tech</span>
+            <span class="flex items-center gap-1.5 text-emerald-400 font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>Edge &amp; Cloud</span>
+          </div>
+        </div>
+
+        <div class="relative flex-1 w-full max-w-7xl mx-auto min-h-[200px] flex items-center justify-center" style="overflow:visible">
+          <div id="meshBox" class="relative" style="width:100%;aspect-ratio:1100/540"></div>
+        </div>
+
+        <div id="gaugePanel" class="relative z-30 max-w-7xl w-full mx-auto shrink-0 pointer-events-auto mt-auto mb-3 xs:mb-4 sm:mb-[2px] pb-0.5" style="opacity:0;transform:translateY(14px)">
+          <div class="glass-panel rounded-xl sm:rounded-2xl lg:rounded-3xl p-2 xs:p-2.5 sm:p-3 border border-white/10 shadow-2xl backdrop-blur-xl">
+            <div class="flex items-center justify-between pb-1 mb-1.5 xs:mb-2 border-b border-white/5">
+              <span class="text-[8px] xs:text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-slate-300 flex items-center gap-1.5 notranslate"><i class="fa-solid fa-wand-magic-sparkles text-yellow-400 text-[10px]"></i><span>SYNAPTIC WEIGHT &amp; TELEMETRY GAUGES</span></span>
+              <span class="text-[7.5px] xs:text-[8.5px] sm:text-[10px] font-mono font-bold text-emerald-400 shrink-0 notranslate">100% OPERATIONAL</span>
+            </div>
+            <div id="gauges" class="grid grid-cols-5 md:grid-cols-10 gap-1 xs:gap-1.5 sm:gap-2.5 w-full items-center justify-items-center"></div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
-</section>
+</div>
+
+<!-- ============ BELOW STORY ============ -->
+<div class="relative z-10 bg-gradient-to-b from-transparent via-[#030611] to-[#010309]">
 
 <!-- EXPERIENCE -->
-<section id="experience" class="section-pad" style="background:var(--surface);">
-  <div class="container">
-    <div class="fade-up">
-      <p class="section-label">// 02 — experience</p>
-      <h2 class="section-title">Work <span>History</span></h2>
+<section id="experience" class="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto">
+  <div class="fade mb-12">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide uppercase" style="background-color:var(--accent-bg-glow);border:1px solid var(--accent-border);color:var(--accent-color)"><span class="w-2 h-2 rounded-full" style="background-color:var(--accent-color)"></span><span data-ar="الخبرات">Experience</span></div>
+    <h2 class="mt-5 text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.1]" data-ar="المسيرة المهنية">Career Timeline</h2>
+  </div>
+  <div class="grid grid-cols-1 gap-4 relative">
+    <div class="fade glass-panel rounded-2xl p-5 sm:p-6 hover:border-white/20 transition-all" style="border-color:var(--accent-border)">
+      <div class="flex flex-wrap items-center justify-between gap-2"><span class="text-[11px] font-mono" style="color:var(--accent-color)">JAN 2025 — <span data-ar="الآن">PRESENT</span> · Cairo, Egypt</span><span class="text-[10px] font-mono px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-bold">CURRENT</span></div>
+      <h3 class="text-lg font-extrabold text-white mt-1" data-ar="مهندس أول ذكاء اصطناعي وIoT">Senior AI &amp; IoT Engineer</h3><p class="text-sm text-slate-400 mb-3">PhotonX</p>
+      <div class="flex flex-wrap gap-1.5 mb-3 text-[10.5px] font-mono"><span class="px-2 py-0.5 rounded-md border" style="border-color:var(--accent-border);color:var(--accent-color)">Agentic RAG</span><span class="px-2 py-0.5 rounded-md border" style="border-color:var(--accent-border);color:var(--accent-color)">LLMs</span><span class="px-2 py-0.5 rounded-md border" style="border-color:var(--accent-border);color:var(--accent-color)">AI Agents</span><span class="px-2 py-0.5 rounded-md border border-white/10 text-slate-400">ESP32-S2</span><span class="px-2 py-0.5 rounded-md border border-white/10 text-slate-400">Azure IoT Hub</span><span class="px-2 py-0.5 rounded-md border border-white/10 text-slate-400">MQTT</span></div>
+      <ul class="text-sm text-slate-300 space-y-1.5 list-disc ps-5 marker:text-slate-500"><li data-ar="بناء وكلاء ذكاء اصطناعي باستخدام Agentic RAG وLLMs لأتمتة البحث والتطوير.">Built AI agents using Agentic RAG and LLMs for R&amp;D automation.</li><li data-ar="تصميم معمارية حلول IoT على ESP32-S2 باستخدام Azure IoT Hub وMQTT.">Architected ESP32-S2 IoT solutions with Azure IoT Hub and MQTT.</li><li data-ar="تطوير نظام تمييز صوتي بالذكاء الاصطناعي على أجهزة المنزل الذكي.">Developed embedded AI voice recognition for smart home devices.</li><li data-ar="تطوير أنظمة IoT ومدمجة مدعومة بالذكاء الاصطناعي.">Developed AI-powered IoT and embedded systems.</li></ul>
     </div>
-    <div class="timeline">
-
-      <div class="tl-item fade-up">
-        <div class="tl-meta">Jan 2024 — Present · Cairo, Egypt</div>
-        <div class="tl-role">Senior AI & IoT Engineer</div>
-        <div class="tl-company">ELARABY Group</div>
-        <div class="tl-tags">
-          <span class="tag tag-accent">AI Lead</span>
-          <span class="tag tag-accent">IoT Lead</span>
-          <span class="tag tag-accent">Edge AI</span>
-          <span class="tag">LLMs</span>
-          <span class="tag">Multimodal</span>
-          <span class="tag">AI Agents</span>
-          <span class="tag">Azure IoT</span>
-        </div>
-        <ul class="tl-bullets">
-          <li>Spearhead end-to-end AI initiatives: generative AI (LLMs, multimodal), AI agents — full cycle from model training to production deployment on edge & cloud.</li>
-          <li>Lead IoT platform architecture: firmware, device management, MQTT/Azure IoT connectivity, and real-time data pipelines across product lines.</li>
-          <li>Design and deploy Edge AI solutions — running inference on resource-constrained devices with optimized models (quantization, pruning).</li>
-          <li>Mentor team in AI & IoT, building capability and delivering production-grade intelligent systems.</li>
-        </ul>
-      </div>
-
-      <div class="tl-item fade-up dim">
-        <div class="tl-meta">Jan 2023 — Jan 2024 · Cairo, Egypt</div>
-        <div class="tl-role">Embedded AI & IoT Engineer</div>
-        <div class="tl-company">ELARABY Group</div>
-        <div class="tl-tags">
-          <span class="tag">Embedded Linux</span>
-          <span class="tag">AI/ML</span>
-          <span class="tag">IoT</span>
-          <span class="tag">Yocto</span>
-          <span class="tag">Edge AI</span>
-        </div>
-        <ul class="tl-bullets">
-          <li>Developed & deployed IoT solutions — firmware, hardware integration, cloud connectivity via Azure IoT & MQTT.</li>
-          <li>Built and integrated AI/ML solutions from model development to real-world embedded deployment on ARM-based platforms.</li>
-          <li>Customized Embedded Linux (Yocto) for AI/IoT workloads — optimized boot time, memory footprint, and inference performance.</li>
-        </ul>
-      </div>
-
-      <div class="tl-item fade-up dim">
-        <div class="tl-meta">May 2022 — Jan 2023 · Cairo, Egypt</div>
-        <div class="tl-role">Embedded Linux Engineer</div>
-        <div class="tl-company">ELARABY Group</div>
-        <div class="tl-tags">
-          <span class="tag">Embedded Linux</span>
-          <span class="tag">Yocto</span>
-          <span class="tag">Device Drivers</span>
-          <span class="tag">IoT</span>
-          <span class="tag">STM32</span>
-        </div>
-        <ul class="tl-bullets">
-          <li>Developed Linux device drivers and IoT firmware for smart connected devices.</li>
-          <li>Built full Yocto images with custom IoT stacks — MQTT clients, sensor interfaces, cloud connectivity.</li>
-          <li>Programmed STM32/ESP32 microcontrollers for IoT sensor nodes with wireless communication (WiFi, BLE).</li>
-        </ul>
-      </div>
-
+    <div class="fade glass-panel rounded-2xl p-5 sm:p-6 hover:border-white/20 transition-all">
+      <div class="flex flex-wrap items-center justify-between gap-2"><span class="text-[11px] font-mono text-slate-400">MAY 2022 — JAN 2025 · Cairo, Egypt</span></div>
+      <h3 class="text-lg font-extrabold text-white mt-1" data-ar="مهندس ذكاء اصطناعي وIoT">AI &amp; IoT Engineer</h3><p class="text-sm text-slate-400 mb-3">El-Araby Group</p>
+      <div class="flex flex-wrap gap-1.5 mb-3 text-[10.5px] font-mono"><span class="px-2 py-0.5 rounded-md border border-white/10 text-slate-400">ESP32-S2</span><span class="px-2 py-0.5 rounded-md border border-white/10 text-slate-400">Azure IoT Hub</span><span class="px-2 py-0.5 rounded-md border border-white/10 text-slate-400">MQTT</span><span class="px-2 py-0.5 rounded-md border border-white/10 text-slate-400">Computer Vision</span><span class="px-2 py-0.5 rounded-md border border-white/10 text-slate-400">Edge AI</span><span class="px-2 py-0.5 rounded-md border border-white/10 text-slate-400">Embedded Firmware</span></div>
+      <ul class="text-sm text-slate-300 space-y-1.5 list-disc ps-5 marker:text-slate-500"><li data-ar="تطوير اتصال IoT آمن على ESP32-S2 عبر Azure IoT Hub وMQTT لتطبيقات المنزل الذكي.">Developed secure ESP32-S2 IoT connectivity using Azure IoT Hub and MQTT for smart home applications.</li><li data-ar="تحسين الفيرموير وعمليات الإقلاع وتكامل العتاد لرفع أداء النظام.">Optimized embedded firmware, boot processes, and hardware integrations for improved system performance.</li><li data-ar="تطوير حلول رؤية حاسوبية بالذكاء الاصطناعي للاستدلال اللحظي على الأجهزة الطرفية والمدمجة.">Developed AI-powered computer vision solutions for real-time edge inference and embedded systems.</li></ul>
+    </div>
+    <div class="fade glass-panel rounded-2xl p-5 sm:p-6 hover:border-white/20 transition-all">
+      <div class="flex flex-wrap items-center justify-between gap-2"><span class="text-[11px] font-mono text-slate-400">AUG 2019 — APR 2020 · Cairo, Egypt</span></div>
+      <h3 class="text-lg font-extrabold text-white mt-1" data-ar="مطوّر برمجيات مدمجة — متدرب">Embedded Software Developer — Intern</h3><p class="text-sm text-slate-400 mb-3">IMT School · CoreTech Innovations</p>
+      <div class="flex flex-wrap gap-1.5 mb-3 text-[10.5px] font-mono"><span class="px-2 py-0.5 rounded-md border border-white/10 text-slate-400">Embedded Systems</span><span class="px-2 py-0.5 rounded-md border border-white/10 text-slate-400">IoT</span><span class="px-2 py-0.5 rounded-md border border-white/10 text-slate-400">Firebase</span></div>
+      <ul class="text-sm text-slate-300 space-y-1.5 list-disc ps-5 marker:text-slate-500"><li data-ar="تطوير مشروع ماكينة ATM مع التركيز على الأنظمة المدمجة وتكامل العتاد والبرمجيات.">Developed an ATM machine project focusing on embedded systems and hardware-software integration.</li><li data-ar="تطوير حلول أجهزة منزلية ذكية بربط IoT عبر Firebase للمراقبة والتحكم.">Developed smart home appliance solutions with IoT connectivity using Firebase for monitoring and control.</li></ul>
     </div>
   </div>
 </section>
 
 <!-- PROJECTS -->
-<section id="projects" class="section-pad">
-  <div class="container">
-    <div class="fade-up">
-      <p class="section-label">// 03 — projects</p>
-      <h2 class="section-title">Featured <span>Work</span></h2>
-    </div>
-    <div class="projects-grid">
-
-      <div class="project-card fade-up">
-        <div class="project-icon"><i class="fas fa-brain"></i></div>
-        <div class="project-title">Driver Awareness AI</div>
-        <div class="project-desc">Deep learning system that detects driver drowsiness/fatigue in real-time using computer vision and triggers a warning alarm to prevent accidents.</div>
-        <div class="tl-tags" style="margin-bottom:0.75rem;">
-          <span class="tag tag-accent">Deep Learning</span><span class="tag">Computer Vision</span><span class="tag">Edge AI</span>
-        </div>
-        <a href="https://github.com/OmarSamehMahmoud/Driver_Awarness_AI_Project" target="_blank" class="project-link">GitHub ↗</a>
-      </div>
-
-      <div class="project-card fade-up">
-        <div class="project-icon"><i class="fas fa-industry"></i></div>
-        <div class="project-title">Smart IoT Factory</div>
-        <div class="project-desc">Full-stack IoT platform for remote factory monitoring & control via web dashboard. Real-time sensor data, alerts, and remote actuator control at scale.</div>
-        <div class="tl-tags" style="margin-bottom:0.75rem;">
-          <span class="tag tag-accent">IoT</span><span class="tag">MQTT</span><span class="tag">Firebase</span><span class="tag">Real-time</span>
-        </div>
-        <a href="https://github.com/OmarSamehMahmoud/Smat_Factroy_IoT_Graduation_Project" target="_blank" class="project-link">GitHub ↗</a>
-      </div>
-
-      <div class="project-card fade-up">
-        <div class="project-icon"><i class="fas fa-home"></i></div>
-        <div class="project-title">Yocto Smart Home IoT</div>
-        <div class="project-desc">Custom Yocto Linux image for Raspberry Pi — controlling lighting, doors, A/C, fans, fire alarms and temp monitoring via website & Firebase with MQTT protocol.</div>
-        <div class="tl-tags" style="margin-bottom:0.75rem;">
-          <span class="tag tag-accent">Yocto</span><span class="tag">Raspberry Pi</span><span class="tag">MQTT</span><span class="tag">Firebase</span>
-        </div>
-        <a href="https://github.com/OmarSamehMahmoud/Yocto_Image_For_IoT_Smart_Home" target="_blank" class="project-link">GitHub ↗</a>
-      </div>
-
-      <div class="project-card fade-up">
-        <div class="project-icon"><i class="fas fa-network-wired"></i></div>
-        <div class="project-title">AI Agent Framework</div>
-        <div class="project-desc">Custom AI agent system with tool-use, memory, and multi-step reasoning — built for autonomous task execution and integration with LLMs.</div>
-        <div class="tl-tags" style="margin-bottom:0.75rem;">
-          <span class="tag tag-accent">LLMs</span><span class="tag">AI Agents</span><span class="tag">Python</span>
-        </div>
-        <a href="https://github.com/OmarSamehMahmoud/AI_Agents_Framework_Projects" target="_blank" class="project-link">GitHub ↗</a>
-      </div>
-
-      <div class="project-card fade-up">
-        <div class="project-icon"><i class="fas fa-microchip"></i></div>
-        <div class="project-title">Edge AI Inference Engine</div>
-        <div class="project-desc">Optimized inference pipeline for running ML models on ARM/STM32 edge devices — with model quantization, pruning, and hardware acceleration.</div>
-        <div class="tl-tags" style="margin-bottom:0.75rem;">
-          <span class="tag tag-accent">Edge AI</span><span class="tag">STM32</span><span class="tag">TFLite</span>
-        </div>
-        <a href="https://github.com/OmarSamehMahmoud" target="_blank" class="project-link">GitHub ↗</a>
-      </div>
-
-      <div class="project-card fade-up">
-        <div class="project-icon"><i class="fas fa-robot"></i></div>
-        <div class="project-title">AI Projects Collection</div>
-        <div class="project-desc">CNN (MNIST/CIFAR), Covid-19 X-ray classifier, LSTM for stock prediction, Naive Bayes, AlexNet, and more — showcasing breadth in ML/DL.</div>
-        <div class="tl-tags" style="margin-bottom:0.75rem;">
-          <span class="tag tag-accent">ML/DL</span><span class="tag">TensorFlow</span><span class="tag">Python</span>
-        </div>
-        <a href="https://github.com/OmarSamehMahmoud/AI_Projects" target="_blank" class="project-link">GitHub ↗</a>
-      </div>
-
-    </div>
-    <div style="text-align:center;margin-top:2.5rem;" class="fade-up">
-      <a href="https://github.com/OmarSamehMahmoud" target="_blank" class="btn btn-outline"><i class="fab fa-github"></i> View All on GitHub</a>
-    </div>
+<section id="projects" class="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto">
+  <div class="fade mb-12">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide uppercase" style="background-color:var(--accent-bg-glow);border:1px solid var(--accent-border);color:var(--accent-color)"><span class="w-2 h-2 rounded-full" style="background-color:var(--accent-color)"></span><span data-ar="المشاريع">Projects</span></div>
+    <h2 class="mt-5 text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.1]" data-ar="أعمال مختارة">Featured Work</h2>
   </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills" class="section-pad" style="background:var(--surface);">
-  <div class="container">
-    <div class="fade-up">
-      <p class="section-label">// 04 — skills</p>
-      <h2 class="section-title">Technical <span>Arsenal</span></h2>
-    </div>
-    <div class="skills-section fade-up">
-
-      <div class="skill-group">
-        <div class="skill-group-title">AI & Machine Learning</div>
-        <div class="skill-bar-item">
-          <div class="skill-bar-top"><span class="skill-bar-name">Generative AI / LLMs</span><span class="skill-bar-pct">92%</span></div>
-          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="92"></div></div>
-        </div>
-        <div class="skill-bar-item">
-          <div class="skill-bar-top"><span class="skill-bar-name">AI Agents / Multi-Modal</span><span class="skill-bar-pct">88%</span></div>
-          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div>
-        </div>
-        <div class="skill-bar-item">
-          <div class="skill-bar-top"><span class="skill-bar-name">Deep Learning / CNN / LSTM</span><span class="skill-bar-pct">90%</span></div>
-          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
-        </div>
-        <div class="skill-bar-item">
-          <div class="skill-bar-top"><span class="skill-bar-name">Edge AI / Model Optimization</span><span class="skill-bar-pct">85%</span></div>
-          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
-        </div>
-        <div class="skill-bar-item">
-          <div class="skill-bar-top"><span class="skill-bar-name">Computer Vision / OpenCV</span><span class="skill-bar-pct">87%</span></div>
-          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="87"></div></div>
-        </div>
-      </div>
-
-      <div class="skill-group">
-        <div class="skill-group-title">IoT & Embedded</div>
-        <div class="skill-bar-item">
-          <div class="skill-bar-top"><span class="skill-bar-name">IoT Platforms / MQTT / Azure IoT</span><span class="skill-bar-pct">93%</span></div>
-          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="93"></div></div>
-        </div>
-        <div class="skill-bar-item">
-          <div class="skill-bar-top"><span class="skill-bar-name">Embedded Linux / Yocto</span><span class="skill-bar-pct">92%</span></div>
-          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="92"></div></div>
-        </div>
-        <div class="skill-bar-item">
-          <div class="skill-bar-top"><span class="skill-bar-name">STM32 / ESP32 / ARM</span><span class="skill-bar-pct">90%</span></div>
-          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div>
-        </div>
-        <div class="skill-bar-item">
-          <div class="skill-bar-top"><span class="skill-bar-name">Device Drivers / Kernel</span><span class="skill-bar-pct">85%</span></div>
-          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
-        </div>
-        <div class="skill-bar-item">
-          <div class="skill-bar-top"><span class="skill-bar-name">Firmware / RTOS</span><span class="skill-bar-pct">88%</span></div>
-          <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="fade-up" style="margin-top:2rem;">
-      <div class="skill-group">
-        <div class="skill-group-title">Languages & Tools</div>
-        <div class="icons-strip">
-          <div class="icon-pill"><img src="https://skillicons.dev/icons?i=python" alt="Python"/> Python</div>
-          <div class="icon-pill"><img src="https://skillicons.dev/icons?i=c" alt="C/C++"/> C / C++</div>
-          <div class="icon-pill"><img src="https://skillicons.dev/icons?i=tensorflow" alt="TensorFlow"/> TensorFlow</div>
-          <div class="icon-pill"><img src="https://skillicons.dev/icons?i=pytorch" alt="PyTorch"/> PyTorch</div>
-          <div class="icon-pill"><img src="https://skillicons.dev/icons?i=opencv" alt="OpenCV"/> OpenCV</div>
-          <div class="icon-pill"><img src="https://skillicons.dev/icons?i=docker" alt="Docker"/> Docker</div>
-          <div class="icon-pill"><img src="https://skillicons.dev/icons?i=azure" alt="Azure"/> Azure IoT</div>
-          <div class="icon-pill"><img src="https://skillicons.dev/icons?i=firebase" alt="Firebase"/> Firebase</div>
-          <div class="icon-pill"><img src="https://skillicons.dev/icons?i=raspberrypi" alt="RPi"/> Raspberry Pi</div>
-          <div class="icon-pill"><img src="https://skillicons.dev/icons?i=arduino" alt="Arduino"/> Arduino</div>
-          <div class="icon-pill"><img src="https://skillicons.dev/icons?i=linux" alt="Linux"/> Linux</div>
-          <div class="icon-pill"><img src="https://skillicons.dev/icons?i=git" alt="Git"/> Git</div>
-          <div class="icon-pill"><img src="https://skillicons.dev/icons?i=vscode" alt="VS Code"/> VS Code</div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="projGrid"></div>
+  <div class="fade flex justify-center mt-10"><a href="https://github.com/OmarSamehMahmoud" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl font-bold text-sm text-slate-200 hover:text-white glass-panel-subtle hover:bg-white/10 transition-all border border-white/10"><i class="fa-brands fa-github"></i><span data-ar="كل المشاريع على GitHub">View All on GitHub</span></a></div>
 </section>
 
 <!-- CONTACT -->
-<section id="contact" class="section-pad">
-  <div class="container">
-    <div class="fade-up">
-      <p class="section-label">// 05 — contact</p>
-      <h2 class="section-title">Let's <span>Connect</span></h2>
+<section id="contact" class="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto overflow-hidden">
+  <div class="absolute top-10 left-1/4 w-[45vw] h-[45vw] max-w-[550px] max-h-[550px] rounded-full blur-[140px] pointer-events-none" style="background-color:var(--accent-glow);opacity:.35"></div>
+  <div class="absolute bottom-10 right-1/4 w-[40vw] h-[40vw] max-w-[450px] max-h-[450px] rounded-full blur-[140px] bg-sky-500/10 pointer-events-none"></div>
+  <div class="relative mb-14 sm:mb-16">
+    <div class="h-px w-full bg-gradient-to-r from-transparent via-white/15 to-transparent"></div>
+    <div class="absolute -top-3 left-1/2 -translate-x-1/2 flex items-center gap-2 px-4 py-1 rounded-full glass-panel-subtle border border-white/10 shadow-lg whitespace-nowrap"><span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span><span class="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-slate-300 font-bold">COMMUNICATION HUB • GLOBAL NETWORK</span></div>
+  </div>
+  <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+    <div class="fade lg:col-span-6 flex flex-col gap-6 text-start">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full w-fit text-xs font-semibold tracking-wide uppercase shadow-md" style="background-color:var(--accent-bg-glow);border:1px solid var(--accent-border);color:var(--accent-color)"><span class="w-2 h-2 rounded-full animate-ping shrink-0" style="background-color:var(--accent-color)"></span><span data-ar="متصل ومتاح">ONLINE &amp; AVAILABLE</span></div>
+      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.1]" data-ar="لنبنِ شيئاً استثنائياً">Let's Build Something Exceptional</h2>
+      <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl font-normal" data-ar="متاح لأدوار هندسية متقدمة واستشارات وتعاون في الذكاء الاصطناعي وIoT والحوسبة الطرفية.">Open for senior engineering roles, consulting and collaborations in AI, IoT, embedded intelligence and edge computing.</p>
+      <div class="grid grid-cols-3 gap-2.5 pt-1">
+        <div class="glass-panel-subtle rounded-xl p-3 flex flex-col gap-1 border border-white/5"><i class="fa-regular fa-clock text-sm" style="color:var(--accent-color)"></i><span class="text-[10px] font-mono text-slate-400" data-ar="زمن الرد">Response Time</span><span class="text-xs sm:text-sm font-bold text-white">&lt; 24 <span data-ar="ساعة">Hours</span></span></div>
+        <div class="glass-panel-subtle rounded-xl p-3 flex flex-col gap-1 border border-white/5"><i class="fa-solid fa-location-dot text-sm" style="color:var(--accent-color)"></i><span class="text-[10px] font-mono text-slate-400" data-ar="العمل">Deployment</span><span class="text-xs sm:text-sm font-bold text-white" data-ar="عالمياً">Worldwide</span></div>
+        <div class="glass-panel-subtle rounded-xl p-3 flex flex-col gap-1 border border-white/5"><i class="fa-solid fa-shield-halved text-sm" style="color:var(--accent-color)"></i><span class="text-[10px] font-mono text-slate-400" data-ar="الموقع">Base</span><span class="text-xs sm:text-sm font-bold text-white" data-ar="القاهرة، مصر">Cairo, EG</span></div>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        <a href="mailto:omarsamehmahmoud@gmail.com" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl font-bold text-sm text-white group transition-all duration-300 shadow-xl cursor-pointer" style="background-color:var(--accent-color);box-shadow:0 0 30px -4px var(--accent-glow)"><i class="fa-solid fa-paper-plane"></i><span data-ar="أرسل رسالة">Send Dispatch</span><i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i></a>
+        <a href="Omar_Sameh_CV.pdf" download="Omar_Sameh_CV.pdf" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl font-bold text-sm text-slate-200 hover:text-white glass-panel-subtle hover:bg-white/10 transition-all border border-white/10 cursor-pointer"><i class="fa-regular fa-file-lines text-slate-400"></i><span data-ar="سيرتي الذاتية">MY CV</span></a>
+        <button id="copy" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl font-bold text-sm text-slate-200 hover:text-white glass-panel-subtle hover:bg-white/10 transition-all border border-white/10 cursor-pointer"><i class="fa-regular fa-copy text-slate-400"></i><span data-ar="نسخ البريد">Copy Address</span></button>
+      </div>
     </div>
-    <div class="contact-grid">
-      <div class="fade-up">
-        <p style="color:var(--muted);font-size:1rem;line-height:1.9;max-width:440px;">
-          I'm open to senior engineering roles, consulting, and interesting collaborations in AI, IoT, embedded intelligence, and edge computing. Reach out — I respond fast.
-        </p>
-        <div style="margin-top:1.5rem;font-family:var(--font-mono);font-size:0.8rem;color:var(--muted);">
-          <span style="color:var(--accent)">▸</span> Based in Cairo, Egypt<br>
-          <span style="color:var(--accent)">▸</span> Open to remote worldwide
-        </div>
-      </div>
-      <div class="contact-links fade-up">
-        <a href="mailto:omarsamehmahmoud@gmail.com" class="contact-link">
-          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
-          <div>
-            <div class="contact-info-label">Email</div>
-            <div class="contact-info-val">omarsamehmahmoud@gmail.com</div>
-          </div>
-        </a>
-        <a href="https://www.linkedin.com/in/omarsamehmahmoudsyam/" target="_blank" class="contact-link">
-          <div class="contact-icon"><i class="fab fa-linkedin"></i></div>
-          <div>
-            <div class="contact-info-label">LinkedIn</div>
-            <div class="contact-info-val">omarsamehmahmoudsyam</div>
-          </div>
-        </a>
-        <a href="https://github.com/OmarSamehMahmoud" target="_blank" class="contact-link">
-          <div class="contact-icon"><i class="fab fa-github"></i></div>
-          <div>
-            <div class="contact-info-label">GitHub</div>
-            <div class="contact-info-val">OmarSamehMahmoud</div>
-          </div>
-        </a>
-      </div>
+
+    <div class="fade lg:col-span-6 flex flex-col gap-3">
+      <div class="flex items-center justify-between px-1 pb-1"><span class="text-xs font-mono tracking-wider text-slate-400 uppercase flex items-center gap-2"><i class="fa-solid fa-wand-magic-sparkles text-[11px]" style="color:var(--accent-color)"></i><span data-ar="الحسابات الموثقة">VERIFIED SOCIALS &amp; ACCOUNTS</span></span><span class="text-[11px] font-mono text-emerald-400 font-semibold">3 CHANNELS ONLINE</span></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="socials"></div>
     </div>
   </div>
 </section>
 
-<footer>
-  <span>Omar Sameh</span> — Senior AI & IoT Engineer 
+<!-- FOOTER -->
+<footer class="relative border-t border-white/10 bg-slate-950/80 backdrop-blur-xl py-12 px-4 sm:px-6 lg:px-12">
+  <div class="max-w-7xl mx-auto flex flex-col gap-8">
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-6 border-b border-white/5">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center shadow-lg shrink-0" style="background-color:var(--accent-bg-glow);border:1px solid var(--accent-border)"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent-color)"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></div>
+        <div class="flex flex-col text-start"><span class="font-extrabold text-base tracking-tight text-white">Omar Sameh</span><span class="text-xs font-mono text-slate-400">AI Engineer &amp; IoT Engineer</span></div>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 text-xs font-mono text-slate-400"><a href="#hero" class="hover:text-white transition-colors">Hero</a><span class="text-slate-700">/</span><a href="#about" class="hover:text-white transition-colors">About</a><span class="text-slate-700">/</span><a href="#skills" class="hover:text-white transition-colors">Skills</a><span class="text-slate-700">/</span><a href="#projects" class="hover:text-white transition-colors">Projects</a><span class="text-slate-700">/</span><a href="#contact" class="hover:text-white transition-colors">Contact</a></div>
+      <button id="top" class="flex items-center gap-2 px-3.5 py-2 rounded-xl glass-panel-subtle hover:bg-white/10 text-xs font-mono font-bold text-slate-300 hover:text-white transition-all cursor-pointer group border border-white/10 self-end md:self-auto"><span data-ar="للأعلى">Back to Top</span><i class="fa-solid fa-arrow-up text-[11px] transition-transform group-hover:-translate-y-0.5 text-slate-400 group-hover:text-white"></i></button>
+    </div>
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-400">
+      <div class="flex items-center gap-2"><span class="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>SYSTEM ONLINE</span><span>© 2026 Omar Sameh</span></div>
+      <div class="flex flex-wrap items-center gap-2 text-[10px] text-slate-500"><span>Tailwind CSS</span><span>·</span><span>Lenis Inertia</span><span>·</span><span>Vanilla JS</span></div>
+      <div class="flex items-center gap-2" id="fsoc"></div>
+    </div>
+  </div>
 </footer>
+</div>
+</div>
 
+<div id="toast" class="toast px-4 py-2.5 rounded-xl glass-panel text-sm font-semibold text-white border" style="border-color:var(--accent-border)">Copied ✓</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
-  // Intersection observer for fade-up
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        obs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ramp=(p,a,b)=>clamp((p-a)/(b-a));
+const lerp=(a,b,t)=>a+(b-a)*t;
 
-  // Animate skill bars when visible
-  const barObs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
-          bar.style.width = bar.dataset.width + '%';
-        });
-        barObs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.3 });
-  document.querySelectorAll('.skills-section, .skill-group').forEach(el => barObs.observe(el));
+/* ---------- smooth scroll ---------- */
+let lenis=null;
+if(window.Lenis && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+  lenis=new Lenis({lerp:.09,smoothWheel:true});
+  (function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(0);
+}
+function goTo(el){ lenis?lenis.scrollTo(el,{offset:0,duration:1.4}):el.scrollIntoView({behavior:'smooth'}) }
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const t=$(a.getAttribute('href')); if(!t) return; e.preventDefault(); $('#mmenu').classList.add('hidden'); goTo(t);
+}));
+$('#top').onclick=()=>lenis?lenis.scrollTo(0):scrollTo({top:0,behavior:'smooth'});
+$('#burger').onclick=()=>{const m=$('#mmenu');m.classList.toggle('hidden');m.classList.toggle('flex')};
 
-  // Counter animation for stats
-  function animateCounter(el, target) {
-    let current = 0;
-    const step = Math.ceil(target / 40);
-    const timer = setInterval(() => {
-      current = Math.min(current + step, target);
-      el.textContent = current + (el.closest('.fade-up').querySelector('.stat-label').textContent.includes('%') ? '%' : '+');
-      if (current >= target) clearInterval(timer);
-    }, 40);
+/* ---------- accent / roles ---------- */
+const roles=[
+  {en:'Senior AI & IoT Engineer',ar:'مهندس أول ذكاء اصطناعي وIoT',pill:'Senior AI & IoT Engineer',pillAr:'مهندس أول ذكاء اصطناعي وIoT',c:'#3b82f6'}
+];
+let lang='en', rIdx=0, auto;
+function setAccent(hex){
+  const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255, root=document.documentElement.style;
+  root.setProperty('--accent-color',hex);
+  root.setProperty('--accent-bg-glow',`rgba(${r},${g},${b},.16)`);
+  root.setProperty('--accent-border',`rgba(${r},${g},${b},.5)`);
+  root.setProperty('--accent-glow',`rgba(${r},${g},${b},.35)`);
+}
+function renderRole(restart){
+  const r=roles[rIdx], el=$('#bigRole');
+  el.textContent=lang==='ar'?r.ar:r.en;
+  if(restart){el.classList.remove('role-in');void el.offsetWidth;el.classList.add('role-in')}
+  $('#cardRole').textContent=lang==='ar'?r.ar:r.en;
+  setAccent(r.c);
+  $$('#pills button').forEach((b,i)=>{
+    const on=i===rIdx, c=roles[i].c;
+    b.style.cssText=on?`background-color:${c}29;border:1px solid ${c}80;color:${c};box-shadow:0 0 16px -2px ${c}59`:'background-color:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);color:#94a3b8';
+    b.firstChild.firstChild.style.backgroundColor=on?c:'#64748b';
+  });
+}
+function buildPills(){
+  const w=$('#pills'); w.innerHTML='';
+  roles.forEach((r,i)=>{
+    const b=document.createElement('button');
+    b.className='group relative px-3 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold tracking-wide transition-all duration-500 ease-out cursor-pointer';
+    b.innerHTML=`<span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full transition-colors duration-500"></span>${lang==='ar'?r.pillAr:r.pill}</span>`;
+    b.onclick=()=>{rIdx=i;renderRole(true);restartAuto()};
+    w.appendChild(b);
+  });
+}
+function restartAuto(){clearInterval(auto);if(roles.length<2)return;auto=setInterval(()=>{rIdx=(rIdx+1)%roles.length;renderRole(true)},3600)}
+buildPills(); renderRole(false); restartAuto();
+
+/* ---------- i18n ---------- */
+$$('[data-ar]').forEach(el=>el.dataset.en=el.innerHTML);
+function setLang(l){
+  lang=l; document.documentElement.lang=l; document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  $$('[data-ar]').forEach(el=>el.innerHTML=l==='ar'?el.dataset.ar:el.dataset.en);
+  $('#langtxt').textContent=l==='ar'?'English':'العربية';
+  $('#toast').textContent=l==='ar'?'تم النسخ ✓':'Copied ✓';
+  buildPills(); renderRole(false); buildProjects();
+}
+$('#lang').onclick=()=>setLang(lang==='en'?'ar':'en');
+
+/* ---------- skills mesh ---------- */
+const SKY='#38bdf8',PUR='#c084fc',EME='#34d399';
+const nodes=[
+ ['fa-solid fa-wifi','MQTT',9,16,SKY],['fa-solid fa-cloud','Azure IoT',21,14,SKY],['fa-brands fa-linux','Yocto / Linux',14,33,SKY],['fa-solid fa-microchip','STM32',28,28,SKY],
+ ['fa-solid fa-satellite-dish','ESP32',10,52,SKY],['fa-brands fa-raspberry-pi','Raspberry Pi',23,48,SKY],['fa-solid fa-terminal','C / C++ Firmware',11,72,SKY],['fa-solid fa-clock','RTOS',26,68,SKY],['fa-solid fa-gears','Device Drivers',19,86,SKY],
+ ['fa-solid fa-brain','LLMs',48,14,PUR],['fa-solid fa-robot','AI Agents',40,28,PUR],['fa-brands fa-python','Python',58,26,PUR],['fa-solid fa-diagram-project','Deep Learning',42,47,PUR],['fa-solid fa-layer-group','Multimodal',57,46,PUR],['fa-solid fa-network-wired','TensorFlow / PyTorch',49,68,PUR],
+ ['fa-solid fa-bolt','Edge AI',74,15,EME],['fa-solid fa-camera','OpenCV',88,20,EME],['fa-brands fa-docker','Docker',75,38,EME],['fa-solid fa-fire','Firebase',89,44,EME],['fa-solid fa-compress','Quantization',74,65,EME],['fa-solid fa-code-branch','Git',88,72,EME]
+];
+const W=1100,H=540;
+const pt=i=>[nodes[i][2]/100*W,nodes[i][3]/100*H];
+const intra=[...[[0,1],[1,2],[2,3],[2,4],[4,5],[3,5],[5,7],[6,7],[7,8],[6,8]],
+  ...[[0,1],[0,2],[1,3],[2,4],[3,5],[4,5]].map(e=>[e[0]+9,e[1]+9]),
+  ...[[0,1],[0,2],[1,3],[2,4],[3,5],[4,5]].map(e=>[e[0]+15,e[1]+15])];
+const cross=[[2,9],[3,11],[9,15],[7,19],[8,18],[14,17],[5,14]];
+function curve(a,b,k){const[x1,y1]=pt(a),[x2,y2]=pt(b),mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1;return`M ${x1} ${y1} Q ${mx-dy*k} ${my+dx*k} ${x2} ${y2}`}
+const meshBox=$('#meshBox'); let svg='<svg class="absolute inset-0 w-full h-full pointer-events-none z-10 overflow-visible" viewBox="0 0 1100 540" preserveAspectRatio="xMidYMid meet"><defs><filter id="ionGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
+cross.forEach(([a,b],i)=>{const[x1,y1]=pt(a),[x2,y2]=pt(b);svg+=`<linearGradient id="cg${i}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${nodes[a][4]}" stop-opacity=".85"/><stop offset="1" stop-color="${nodes[b][4]}" stop-opacity=".85"/></linearGradient>`});
+svg+='</defs>';
+const edgeEls=[];
+function edge(d,stroke,w,op,col,r,i){
+  const dur=(2+(i%6)*.15).toFixed(2);
+  return `<g class="edge"><path d="${d}" fill="none" stroke="${stroke}" stroke-width="${w}" stroke-opacity="${op}" stroke-linecap="round" pathLength="1" stroke-dasharray="0 1"/><circle r="${r}" fill="#fff" stroke="${col}" stroke-width="1.2" filter="url(#ionGlow)" opacity="0"><animateMotion path="${d}" dur="${dur}s" repeatCount="indefinite" rotate="auto"/></circle><circle r="${r*.7}" fill="${col}" filter="url(#ionGlow)" opacity="0"><animateMotion path="${d}" dur="${(dur*1.3).toFixed(2)}s" begin="${(dur/2).toFixed(2)}s" repeatCount="indefinite" rotate="auto"/></circle></g>`;
+}
+intra.forEach(([a,b],i)=>svg+=edge(curve(a,b,.12),nodes[a][4],1.2,.4,nodes[a][4],2.5,i));
+cross.forEach(([a,b],i)=>svg+=edge(curve(a,b,.16),`url(#cg${i})`,1.8,.65,nodes[b][4],3.5,i+3));
+svg+='</svg>';
+let nh='<div class="absolute inset-0 w-full h-full z-20 pointer-events-auto">';
+nodes.forEach((n,i)=>{
+  nh+=`<div class="node cursor-pointer select-none group z-20" data-i="${i}" style="left:${n[2]}%;top:${n[3]}%;position:absolute;opacity:0;transform:translate(-50%,-50%) scale(.35)"><div class="absolute rounded-full" style="inset:-3px;border:1.5px solid ${n[4]};opacity:.5;box-shadow:0 0 12px 1px ${n[4]}55"></div><div class="core relative rounded-full flex items-center justify-center text-center transition-transform duration-300" style="width:clamp(34px,6.2vmin,70px);height:clamp(34px,6.2vmin,70px);background:radial-gradient(circle at 38% 32%,${n[4]}22,rgba(6,10,22,.93));border:1.5px solid ${n[4]}99;box-shadow:0 0 10px 1px ${n[4]}55;backdrop-filter:blur(12px)"><i class="${n[0]}" style="font-size:clamp(12px,2.6vmin,26px);color:${n[4]};filter:drop-shadow(0 0 6px ${n[4]}66)"></i></div><span class="tip absolute left-1/2 top-full mt-2 whitespace-nowrap text-[10px] font-mono font-bold px-2 py-1 rounded-md bg-slate-950/90 border z-30" style="color:${n[4]};border-color:${n[4]}55">${n[1]}</span></div>`;
+});
+nh+='</div>';
+meshBox.innerHTML=svg+nh;
+const edgePaths=$$('#meshBox .edge'), nodeEls=$$('#meshBox .node');
+function sizeMesh(){
+  const layer=meshBox.parentElement, h=layer.clientHeight, w=layer.clientWidth;
+  meshBox.style.width=Math.min(w,h*1100/540)+'px';
+}
+addEventListener('resize',sizeMesh); sizeMesh(); setTimeout(sizeMesh,300);
+
+/* gauges */
+const gData=[['IoT & MQTT',93,SKY,'iot'],['Embedded Linux',92,SKY,'linux'],['STM32 & ESP32',90,SKY,'mcu'],['Firmware & RTOS',88,SKY,'fw'],
+ ['Generative AI',92,PUR,'ai'],['AI Agents',88,PUR,'ai'],['Deep Learning',90,PUR,'ai'],
+ ['Edge AI',85,EME,'edge'],['Computer Vision',87,EME,'edge'],['Docker & Azure',86,EME,'cloud']];
+const CIRC=113.097;
+$('#gauges').innerHTML=gData.map(g=>`<div class="w-full flex justify-center"><div class="flex flex-col items-center text-center gap-0.5 group shrink-0 w-full max-w-[68px]"><div class="relative w-8 h-8 xs:w-9 xs:h-9 sm:w-10 sm:h-10 lg:w-11 lg:h-11 flex items-center justify-center transition-transform group-hover:scale-110"><svg class="w-full h-full -rotate-90" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="transparent" stroke="rgba(255,255,255,0.07)" stroke-width="3.5"/><circle class="ring-fg" cx="22" cy="22" r="18" fill="transparent" stroke="${g[2]}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${CIRC}" stroke-dashoffset="${CIRC}" data-v="${g[1]}" style="filter:drop-shadow(0 0 5px ${g[2]})"/></svg><span class="absolute font-mono text-[7px] xs:text-[8px] sm:text-[8.5px] lg:text-[9.5px] font-bold text-white">${g[1]}%</span></div><div class="flex flex-col w-full leading-none overflow-hidden"><span class="text-[6.5px] xs:text-[7.5px] sm:text-[8px] lg:text-[9px] font-bold leading-tight truncate px-0.5" style="color:${g[2]}">${g[0]}</span><span class="text-[5px] xs:text-[5.5px] sm:text-[6.5px] font-mono text-slate-400 mt-0.5 uppercase">${g[3]}</span></div></div></div>`).join('');
+const rings=$$('.ring-fg');
+
+/* ---------- background canvas (neural particles) ---------- */
+const cv=$('#cv'), cx=cv.getContext('2d'); let pts=[],cvOn=false;
+function sizeCv(){cv.width=innerWidth;cv.height=innerHeight;pts=Array.from({length:Math.round(innerWidth/22)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))}
+addEventListener('resize',sizeCv); sizeCv();
+(function draw(){
+  if(cvOn){
+    cx.clearRect(0,0,cv.width,cv.height);
+    const col=getComputedStyle(document.documentElement).getPropertyValue('--accent-color').trim()||'#3b82f6';
+    pts.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>cv.width)p.vx*=-1;if(p.y<0||p.y>cv.height)p.vy*=-1;
+      cx.fillStyle=col+'99';cx.beginPath();cx.arc(p.x,p.y,1.4,0,6.3);cx.fill();
+      for(let j=i+1;j<pts.length;j++){const q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<110){cx.strokeStyle=col+Math.floor((1-d/110)*60).toString(16).padStart(2,'0');cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}});
   }
-  const statObs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        const num = e.target.querySelector('.stat-num');
-        if (num) animateCounter(num, parseInt(num.dataset.target));
-        statObs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.5 });
-  document.querySelectorAll('#stats .fade-up').forEach(el => statObs.observe(el));
+  requestAnimationFrame(draw);
+})();
+
+/* ---------- scroll choreography ---------- */
+const story=$('#hero-about-story'), heroT=$('#heroText'), aboutT=$('#aboutText'), card=$('#card'),
+      skillsL=$('#skillsLayer'), gaugeP=$('#gaugePanel'), cvw=$('#cvwrap');
+let loaded=false;
+setTimeout(()=>{loaded=true;heroT.style.opacity=1;heroT.style.transform='none';card.style.opacity=1},150);
+const links=$$('.navl');
+function setActive(id){links.forEach(a=>{const on=a.dataset.s===id;a.className='navl relative px-3 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] transition-all duration-200 font-sans tracking-wide '+(on?'text-white font-extrabold shadow-sm bg-white/10':'text-slate-300 hover:text-white hover:bg-white/5 font-semibold')})}
+let lastActive='';
+let ringsOn=false;
+function frame(){
+  const r=story.getBoundingClientRect(), total=story.offsetHeight-innerHeight, p=clamp(-r.top/total);
+  const desk=innerWidth>=1024;
+
+  const ho=1-ramp(p,.10,.24);
+  if(loaded){heroT.style.opacity=ho;heroT.style.transform=`translateY(${-(1-ho)*30}px)`;heroT.style.transition='none'}
+  heroT.style.pointerEvents=ho>.5?'auto':'none';
+
+  const ai=ramp(p,.20,.32), ao=ramp(p,.52,.62), aop=ai*(1-ao);
+  aboutT.style.opacity=aop; aboutT.style.transform=`translateY(${(1-ai)*40-ao*30}px)`; aboutT.style.pointerEvents=aop>.5?'auto':'none';
+
+  const mv=ramp(p,.16,.32);
+  let x=desk?lerp(20,-20,mv):0, y=desk?0:lerp(16,-6,mv), s=lerp(1.08,1,mv)*(desk?1:.9);
+  let cop=desk?1-ramp(p,.54,.64):(1-ramp(p,.12,.24));
+  if(loaded){card.style.transition='none'}
+  card.style.opacity=loaded?cop:0;
+  card.style.transform=`perspective(1200px) translateX(${x}vw) translateY(${y}vh) scale(${s})`;
+  card.style.pointerEvents=cop>.4?'auto':'none';
+
+  cvw.style.opacity=ramp(p,.55,.72)*.9; cvOn=p>.5;
+  const so=ramp(p,.62,.74);
+  skillsL.style.opacity=so; skillsL.style.transform=`translateY(${(1-so)*24}px)`; skillsL.style.pointerEvents=so>.5?'auto':'none';
+
+  const q=ramp(p,.66,.80);
+  edgePaths.forEach((g,i)=>{
+    const t=clamp(q*1.5-(i%10)*.04);
+    g.firstChild.setAttribute('stroke-dasharray',`${t} 1`);
+    g.children[1].setAttribute('opacity',t>.98?1:0); g.children[2].setAttribute('opacity',t>.98?1:0);
+  });
+  const nq=ramp(p,.64,.78);
+  nodeEls.forEach((n,i)=>{const t=clamp(nq*1.6-i*.035);n.style.opacity=t;n.style.transform=`translate(-50%,-50%) scale(${.35+.65*t})`});
+
+  const gp=ramp(p,.72,.80);
+  gaugeP.style.opacity=gp; gaugeP.style.transform=`translateY(${(1-gp)*14}px)`;
+  const on=p>.76;
+  if(on!==ringsOn){ringsOn=on;rings.forEach(c=>c.style.strokeDashoffset=on?CIRC*(1-c.dataset.v/100):CIRC)}
+
+  let id;
+  if(r.bottom>innerHeight*.55) id=p<.20?'hero':(p<.66?'about':'skills');
+  else { id='skills';
+    ['experience','projects','contact'].forEach(s=>{const e=$('#'+s);if(e&&e.getBoundingClientRect().top<innerHeight*.45)id=s}); }
+  if(id!==lastActive){lastActive=id;setActive(id)}
+  requestAnimationFrame(frame);
+}
+frame();
+
+/* ---------- projects ---------- */
+const projects=[
+ ['fa-solid fa-brain','Driver Awareness AI','نظام تعلم عميق يكشف نعاس السائق لحظياً بالرؤية الحاسوبية ويطلق إنذاراً لمنع الحوادث.','Deep learning system detecting driver drowsiness in real time with computer vision and triggering an alarm.',['Deep Learning','Computer Vision','Edge AI'],'https://github.com/OmarSamehMahmoud/Driver_Awarness_AI_Project'],
+ ['fa-solid fa-industry','Smart IoT Factory','منصة IoT لمراقبة المصنع والتحكم فيه عن بعد عبر لوحة ويب مع بيانات حساسات وتنبيهات لحظية.','Full-stack IoT platform for remote factory monitoring & control with real-time sensor data and alerts.',['IoT','MQTT','Firebase'],'https://github.com/OmarSamehMahmoud/Smat_Factroy_IoT_Graduation_Project'],
+ ['fa-solid fa-house-signal','Yocto Smart Home IoT','صورة Yocto مخصصة لـ Raspberry Pi للتحكم في الإضاءة والأبواب والتكييف وإنذار الحريق عبر MQTT وFirebase.','Custom Yocto image for Raspberry Pi controlling lights, doors, A/C, fans and fire alarms via MQTT & Firebase.',['Yocto','Raspberry Pi','MQTT'],'https://github.com/OmarSamehMahmoud/Yocto_Image_For_IoT_Smart_Home'],
+ ['fa-solid fa-diagram-project','AI Agent Framework','إطار وكلاء ذكاء اصطناعي بأدوات وذاكرة واستدلال متعدد الخطوات لتنفيذ المهام تلقائياً.','Custom agent system with tool-use, memory and multi-step reasoning for autonomous task execution.',['LLMs','AI Agents','Python'],'https://github.com/OmarSamehMahmoud/AI_Agents_Framework_Projects'],
+ ['fa-solid fa-microchip','Edge AI Inference Engine','خط استدلال محسّن لتشغيل النماذج على ARM/STM32 مع تكميم وضغط وتسريع عتادي.','Optimized inference pipeline for ARM/STM32 with quantization, pruning and hardware acceleration.',['Edge AI','STM32','TFLite'],'https://github.com/OmarSamehMahmoud'],
+ ['fa-solid fa-robot','AI Projects Collection','CNN وتصنيف أشعة Covid-19 وLSTM للتنبؤ بالأسهم وNaive Bayes وAlexNet وغيرها.','CNN (MNIST/CIFAR), Covid-19 X-ray classifier, LSTM stock prediction, Naive Bayes, AlexNet and more.',['ML/DL','TensorFlow','Python'],'https://github.com/OmarSamehMahmoud/AI_Projects']
+];
+function buildProjects(){
+  $('#projGrid').innerHTML=projects.map((p,i)=>`<a href="${p[5]}" target="_blank" rel="noopener noreferrer" class="fade in glass-panel rounded-2xl p-5 flex flex-col gap-3 group hover:-translate-y-1.5 hover:border-white/25 transition-all duration-300 relative overflow-hidden"><div class="absolute top-0 inset-x-0 h-0.5 scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" style="background:linear-gradient(90deg,var(--accent-color),transparent)"></div><div class="flex items-center justify-between"><span class="text-[10px] font-mono text-slate-500">0${i+1}</span><div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background-color:var(--accent-bg-glow);color:var(--accent-color)"><i class="${p[0]}"></i></div></div><h3 class="text-base font-extrabold text-white">${p[1]}</h3><p class="text-[13px] text-slate-400 leading-relaxed flex-1">${lang==='ar'?p[2]:p[3]}</p><div class="flex flex-wrap gap-1.5 text-[10px] font-mono">${p[4].map((t,k)=>`<span class="px-2 py-0.5 rounded-md border ${k===0?'':'border-white/10 text-slate-400'}" ${k===0?'style="border-color:var(--accent-border);color:var(--accent-color)"':''}>${t}</span>`).join('')}</div><span class="text-xs font-mono flex items-center gap-1.5 group-hover:gap-3 transition-all" style="color:var(--accent-color)">GitHub <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></span></a>`).join('');
+}
+buildProjects();
+
+/* ---------- contact socials ---------- */
+const socials=[
+ ['fa-brands fa-github','GitHub','@OmarSamehMahmoud','Open-source projects & AI / IoT code','https://github.com/OmarSamehMahmoud','#f1f5f9'],
+ ['fa-brands fa-linkedin-in','LinkedIn','Omar Sameh','Professional career & recommendations','https://www.linkedin.com/in/omarsamehmahmoudsyam/','#38bdf8'],
+ ['fa-solid fa-envelope','Direct Email','omarsamehmahmoud@gmail.com','High-priority inquiries & contracts','mailto:omarsamehmahmoud@gmail.com','#34d399']
+];
+$('#socials').innerHTML=socials.map(s=>`<a href="${s[4]}" ${s[4].startsWith('http')?'target="_blank"':''} rel="noopener noreferrer" class="relative flex items-center gap-3.5 p-3.5 sm:p-4 rounded-2xl glass-panel cursor-pointer group overflow-hidden transition-all duration-300 border" style="border-color:rgba(255,255,255,.08)"><div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" style="background:radial-gradient(circle at 20% 50%,${s[5]}40,transparent 70%)"></div><div class="relative shrink-0 w-11 h-11 rounded-xl flex items-center justify-center" style="background-color:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)"><i class="${s[0]} text-lg" style="color:${s[5]}"></i></div><div class="flex flex-col min-w-0 flex-1 text-left"><span class="text-[10px] font-mono uppercase tracking-widest text-slate-500">${s[1]}</span><span class="text-sm font-bold truncate" style="color:#e2e8f0">${s[2]}</span><span class="text-[10.5px] text-slate-400 mt-0.5 truncate">${s[3]}</span></div><i class="fa-solid fa-arrow-up-right-from-square text-xs shrink-0 opacity-40 group-hover:opacity-100 transition-all group-hover:-translate-y-0.5" style="color:${s[5]}"></i></a>`).join('');
+$('#fsoc').innerHTML=socials.map(s=>`<a href="${s[4]}" ${s[4].startsWith('http')?'target="_blank"':''} rel="noopener noreferrer" aria-label="${s[1]}" class="w-8 h-8 rounded-lg glass-panel-subtle flex items-center justify-center text-slate-400 hover:text-white transition-all border border-white/5 hover:border-white/20"><i class="${s[0]} text-[13px]"></i></a>`).join('');
+
+$('#copy').onclick=()=>{
+  const done=()=>{const t=$('#toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)};
+  navigator.clipboard?navigator.clipboard.writeText('omarsamehmahmoud@gmail.com').then(done,done):done();
+};
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.fade').forEach(el=>io.observe(el));
+})();
 </script>
 </body>
 </html>
