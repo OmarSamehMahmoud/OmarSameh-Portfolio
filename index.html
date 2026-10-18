@@ -302,7 +302,7 @@ body{font-family:'Plus Jakarta Sans','Cairo',sans-serif}
     </div>
 
     <div class="fade lg:col-span-6 flex flex-col gap-3">
-      <div class="flex items-center justify-between px-1 pb-1"><span class="text-xs font-mono tracking-wider text-slate-400 uppercase flex items-center gap-2"><i class="fa-solid fa-wand-magic-sparkles text-[11px]" style="color:var(--accent-color)"></i><span data-ar="الحسابات الموثقة">VERIFIED SOCIALS &amp; ACCOUNTS</span></span><span class="text-[11px] font-mono text-emerald-400 font-semibold">3 CHANNELS ONLINE</span></div>
+      <div class="flex items-center justify-between px-1 pb-1"><span class="text-xs font-mono tracking-wider text-slate-400 uppercase flex items-center gap-2"><i class="fa-solid fa-wand-magic-sparkles text-[11px]" style="color:var(--accent-color)"></i><span data-ar="الحسابات الموثقة">VERIFIED SOCIALS &amp; ACCOUNTS</span></span><span class="text-[11px] font-mono text-emerald-400 font-semibold">4 CHANNELS ONLINE</span></div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="socials"></div>
     </div>
   </div>
@@ -535,7 +535,8 @@ buildProjects();
 const socials=[
  ['fa-brands fa-github','GitHub','@OmarSamehMahmoud','Open-source projects & AI / IoT code','https://github.com/OmarSamehMahmoud','#f1f5f9'],
  ['fa-brands fa-linkedin-in','LinkedIn','Omar Sameh','Professional career & recommendations','https://www.linkedin.com/in/omarsamehmahmoudsyam/','#38bdf8'],
- ['fa-solid fa-envelope','Direct Email','omarsamehmahmoud@gmail.com','High-priority inquiries & contracts','mailto:omarsamehmahmoud@gmail.com','#34d399']
+ ['fa-solid fa-envelope','Direct Email','omarsamehmahmoud@gmail.com','High-priority inquiries & contracts','mailto:omarsamehmahmoud@gmail.com','#34d399'],
+ ['fa-solid fa-phone','Phone / WhatsApp','+201103073129','Call or message directly','tel:+201103073129','#fbbf24']
 ];
 $('#socials').innerHTML=socials.map(s=>`<a href="${s[4]}" ${s[4].startsWith('http')?'target="_blank"':''} rel="noopener noreferrer" class="relative flex items-center gap-3.5 p-3.5 sm:p-4 rounded-2xl glass-panel cursor-pointer group overflow-hidden transition-all duration-300 border" style="border-color:rgba(255,255,255,.08)"><div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" style="background:radial-gradient(circle at 20% 50%,${s[5]}40,transparent 70%)"></div><div class="relative shrink-0 w-11 h-11 rounded-xl flex items-center justify-center" style="background-color:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)"><i class="${s[0]} text-lg" style="color:${s[5]}"></i></div><div class="flex flex-col min-w-0 flex-1 text-left"><span class="text-[10px] font-mono uppercase tracking-widest text-slate-500">${s[1]}</span><span class="text-sm font-bold truncate" style="color:#e2e8f0">${s[2]}</span><span class="text-[10.5px] text-slate-400 mt-0.5 truncate">${s[3]}</span></div><i class="fa-solid fa-arrow-up-right-from-square text-xs shrink-0 opacity-40 group-hover:opacity-100 transition-all group-hover:-translate-y-0.5" style="color:${s[5]}"></i></a>`).join('');
 $('#fsoc').innerHTML=socials.map(s=>`<a href="${s[4]}" ${s[4].startsWith('http')?'target="_blank"':''} rel="noopener noreferrer" aria-label="${s[1]}" class="w-8 h-8 rounded-lg glass-panel-subtle flex items-center justify-center text-slate-400 hover:text-white transition-all border border-white/5 hover:border-white/20"><i class="${s[0]} text-[13px]"></i></a>`).join('');
