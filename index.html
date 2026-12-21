@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="dark" style="scroll-behavior:smooth">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -15,7 +15,7 @@
 <meta name="citation_doi" content="10.5281/zenodo.25502411"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&family=Orbitron:wght@500;700;800&family=Tajawal:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
@@ -30,7 +30,7 @@ tailwind.config={darkMode:'class',theme:{extend:{screens:{xs:'475px'},fontFamily
   --accent-border:rgba(59,130,246,.5);
   --accent-glow:rgba(59,130,246,.35);
 }
-html.lenis,html.lenis body{height:auto}
+html{scroll-padding-top:5.5rem}#publications{scroll-margin-top:5.5rem}
 body{font-family:'Plus Jakarta Sans','Cairo',sans-serif}
 [dir=rtl] body{font-family:'Cairo','Plus Jakarta Sans',sans-serif}
 ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#05070f}::-webkit-scrollbar-thumb{background:#334155;border-radius:3px}
@@ -57,9 +57,9 @@ body{font-family:'Plus Jakarta Sans','Cairo',sans-serif}
 <!-- BACKGROUND -->
 <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
   <div class="absolute inset-0 bg-grid-pattern opacity-50"></div>
-  <div class="absolute -top-[15%] left-1/2 -translate-x-1/2 w-[700px] h-[550px] md:w-[1050px] md:h-[700px] rounded-full blur-[150px] opacity-25 md:opacity-30 transition-colors duration-700" style="background-color:var(--accent-color)"></div>
-  <div class="absolute top-[35%] -right-[10%] w-[550px] h-[550px] rounded-full blur-[170px] opacity-15 md:opacity-20 transition-colors duration-700" style="background-color:var(--accent-color)"></div>
-  <div class="absolute top-[75%] -left-[10%] w-[650px] h-[650px] rounded-full blur-[190px] opacity-15 md:opacity-20 transition-colors duration-700" style="background-color:var(--accent-color)"></div>
+  <div class="absolute -top-[15%] left-1/2 -translate-x-1/2 w-[700px] h-[550px] md:w-[1050px] md:h-[700px] rounded-full blur-[90px] opacity-25 md:opacity-30 transition-colors duration-700" style="background-color:var(--accent-color)"></div>
+  <div class="absolute top-[35%] -right-[10%] w-[550px] h-[550px] rounded-full blur-[100px] opacity-15 md:opacity-20 transition-colors duration-700" style="background-color:var(--accent-color)"></div>
+  <div class="absolute top-[75%] -left-[10%] w-[650px] h-[650px] rounded-full blur-[110px] opacity-15 md:opacity-20 transition-colors duration-700" style="background-color:var(--accent-color)"></div>
   <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(5,7,15,0.7)_80%,rgba(5,7,15,0.95)_100%)]"></div>
 </div>
 
@@ -391,7 +391,6 @@ body{font-family:'Plus Jakarta Sans','Cairo',sans-serif}
 
 <div id="toast" class="toast px-4 py-2.5 rounded-xl glass-panel text-sm font-semibold text-white border" style="border-color:var(--accent-border)">Copied ✓</div>
 
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -399,17 +398,9 @@ const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const ramp=(p,a,b)=>clamp((p-a)/(b-a));
 const lerp=(a,b,t)=>a+(b-a)*t;
 
-/* ---------- smooth scroll ---------- */
-let lenis=null;
-if(window.Lenis && !matchMedia('(prefers-reduced-motion:reduce)').matches){
-  lenis=new Lenis({lerp:.09,smoothWheel:true});
-  (function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(0);
-}
-function goTo(el){ lenis?lenis.scrollTo(el,{offset:0,duration:1.4}):el.scrollIntoView({behavior:'smooth'}) }
-$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
-  const t=$(a.getAttribute('href')); if(!t) return; e.preventDefault(); $('#mmenu').classList.add('hidden'); goTo(t);
-}));
-$('#top').onclick=()=>lenis?lenis.scrollTo(0):scrollTo({top:0,behavior:'smooth'});
+/* ---------- native, lightweight navigation ---------- */
+$('#mmenu a[href^="#"]').forEach(a=>a.addEventListener('click',()=>$('#mmenu').classList.add('hidden')));
+$('#top').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 $('#burger').onclick=()=>{const m=$('#mmenu');m.classList.toggle('hidden');m.classList.toggle('flex')};
 
 /* ---------- accent / roles ---------- */
@@ -481,7 +472,7 @@ svg+='</defs>';
 const edgeEls=[];
 function edge(d,stroke,w,op,col,r,i){
   const dur=(2+(i%6)*.15).toFixed(2);
-  return `<g class="edge"><path d="${d}" fill="none" stroke="${stroke}" stroke-width="${w}" stroke-opacity="${op}" stroke-linecap="round" pathLength="1" stroke-dasharray="0 1"/><circle r="${r}" fill="#fff" stroke="${col}" stroke-width="1.2" filter="url(#ionGlow)" opacity="0"><animateMotion path="${d}" dur="${dur}s" repeatCount="indefinite" rotate="auto"/></circle><circle r="${r*.7}" fill="${col}" filter="url(#ionGlow)" opacity="0"><animateMotion path="${d}" dur="${(dur*1.3).toFixed(2)}s" begin="${(dur/2).toFixed(2)}s" repeatCount="indefinite" rotate="auto"/></circle></g>`;
+  return `<g class="edge"><path d="${d}" fill="none" stroke="${stroke}" stroke-width="${w}" stroke-opacity="${op}" stroke-linecap="round" pathLength="1" stroke-dasharray="0 1"/></g>`;
 }
 intra.forEach(([a,b],i)=>svg+=edge(curve(a,b,.12),nodes[a][4],1.2,.4,nodes[a][4],2.5,i));
 cross.forEach(([a,b],i)=>svg+=edge(curve(a,b,.16),`url(#cg${i})`,1.8,.65,nodes[b][4],3.5,i+3));
@@ -561,7 +552,7 @@ function frame(){
   edgePaths.forEach((g,i)=>{
     const t=clamp(q*1.5-(i%10)*.04);
     g.firstChild.setAttribute('stroke-dasharray',`${t} 1`);
-    g.children[1].setAttribute('opacity',t>.98?1:0); g.children[2].setAttribute('opacity',t>.98?1:0);
+
   });
   const nq=ramp(p,.64,.78);
   nodeEls.forEach((n,i)=>{const t=clamp(nq*1.6-i*.035);n.style.opacity=t;n.style.transform=`translate(-50%,-50%) scale(${.35+.65*t})`});
